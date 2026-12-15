@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
-import { X, CheckCircle, ShieldCheck, User, Mail, Phone, MapPin, Send } from 'lucide-react';
+import React, { useState } from "react";
+import {
+  X,
+  CheckCircle,
+  ShieldCheck,
+  User,
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+} from "lucide-react";
 
 export type RegistrationTabType =
-  | 'my-community'
-  | 'id-community'
-  | 'my-ib'
-  | 'id-ib'
-  | 'valetax'
-  | 'lifestyle';
+  "my-community" | "id-community" | "my-ib" | "id-ib" | "valetax" | "lifestyle";
 
 interface RegistrationModalProps {
   isOpen: boolean;
@@ -18,17 +22,17 @@ interface RegistrationModalProps {
 export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   isOpen,
   onClose,
-  defaultTab = 'my-community',
+  defaultTab = "my-community",
 }) => {
   const [activeTab, setActiveTab] = useState<RegistrationTabType>(defaultTab);
 
   // Form states
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [tradingExp, setTradingExp] = useState('1 - 3 Tahun');
-  const [tradingViewUser, setTradingViewUser] = useState('');
-  const [stateOrCity, setStateOrCity] = useState('');
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [tradingExp, setTradingExp] = useState("1 - 3 Tahun");
+  const [tradingViewUser, setTradingViewUser] = useState("");
+  const [stateOrCity, setStateOrCity] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -52,56 +56,56 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
   const resetForm = () => {
     setIsSuccess(false);
-    setFullName('');
-    setEmail('');
-    setPhone('');
-    setTradingViewUser('');
-    setStateOrCity('');
+    setFullName("");
+    setEmail("");
+    setPhone("");
+    setTradingViewUser("");
+    setStateOrCity("");
   };
 
   const getFormTitle = () => {
     switch (activeTab) {
-      case 'my-community':
+      case "my-community":
         return {
-          title: 'Pendaftaran Komuniti VIP Malaysia',
-          path: '/my/register',
-          flag: '🇲🇾',
-          desc: 'Akses percuma ke Setup Harian Institusi, kalkulator Self-Rebate, dan Telegram VIP.'
+          title: "Pendaftaran Komuniti VIP Malaysia",
+          path: "/my/register",
+          flag: "🇲🇾",
+          desc: "Akses percuma ke Setup Harian Institusi, kalkulator Self-Rebate, dan Telegram VIP.",
         };
-      case 'id-community':
+      case "id-community":
         return {
-          title: 'Pendaftaran Komunitas VIP Indonesia',
-          path: '/id/register',
-          flag: '🇮🇩',
-          desc: 'Bergabung bersama ribuan trader Indonesia dengan deposit/withdrawal lokal kilat.'
+          title: "Pendaftaran Komunitas VIP Indonesia",
+          path: "/id/register",
+          flag: "🇮🇩",
+          desc: "Bergabung bersama ribuan trader Indonesia dengan deposit/withdrawal lokal kilat.",
         };
-      case 'my-ib':
+      case "my-ib":
         return {
-          title: 'Pendaftaran Introducing Broker (IB) Malaysia',
-          path: '/my/ib_development',
-          flag: '🇲🇾',
-          desc: 'Bina agensi komisen anda sendiri, nikmati geran dewan latihan, dan komisen tertinggi.'
+          title: "Pendaftaran Introducing Broker (IB) Malaysia",
+          path: "/my/ib_development",
+          flag: "🇲🇾",
+          desc: "Bina agensi komisen anda sendiri, nikmati geran dewan latihan, dan komisen tertinggi.",
         };
-      case 'id-ib':
+      case "id-ib":
         return {
-          title: 'Pendaftaran Mitra IB Indonesia',
-          path: '/id/ib_development',
-          flag: '🇮🇩',
-          desc: 'Akses program pengembangan IB Nusantara dengan dukungan materi workshop lengkap.'
+          title: "Pendaftaran Mitra IB Indonesia",
+          path: "/id/ib_development",
+          flag: "🇮🇩",
+          desc: "Akses program pengembangan IB Nusantara dengan dukungan materi workshop lengkap.",
         };
-      case 'valetax':
+      case "valetax":
         return {
-          title: 'Pembukaan Akaun Valetax MIB & Lesen ALGO',
-          path: '/my/register',
-          flag: '⚡',
-          desc: 'Aktifkan petunjuk TradingView OWL ALGO percuma dan sistem pulangan rebat.'
+          title: "Pembukaan Akaun Trading dibawah MIB & Lesen OWL ALGO",
+          path: "/my/register",
+          flag: "⚡",
+          desc: "Aktifkan petunjuk TradingView OWL ALGO percuma dan sistem pulangan rebat.",
         };
-      case 'lifestyle':
+      case "lifestyle":
         return {
-          title: 'Pendaftaran OWLFX Lifestyle & Event',
-          path: '/my/register',
-          flag: '💎',
-          desc: 'Sertai komuniti gaya hidup mewah dan acara eksklusif OWLFX.'
+          title: "Pendaftaran OWLFX Lifestyle & Event",
+          path: "/my/register",
+          flag: "💎",
+          desc: "Sertai komuniti gaya hidup mewah dan acara eksklusif OWLFX.",
         };
     }
   };
@@ -136,55 +140,70 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         <div className="flex items-center space-x-1 overflow-x-auto pb-2 mb-6 text-xs font-mono border-b border-white/10">
           <button
             type="button"
-            onClick={() => { setActiveTab('my-community'); resetForm(); }}
+            onClick={() => {
+              setActiveTab("my-community");
+              resetForm();
+            }}
             className={`px-3 py-2 rounded-lg whitespace-nowrap transition-all ${
-              activeTab === 'my-community'
-                ? 'bg-blue-900/60 text-[#38BDF8] border border-blue-500/40 font-bold'
-                : 'text-slate-400 hover:text-white'
+              activeTab === "my-community"
+                ? "bg-blue-900/60 text-[#38BDF8] border border-blue-500/40 font-bold"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             🇲🇾 Komuniti MY
           </button>
           <button
             type="button"
-            onClick={() => { setActiveTab('id-community'); resetForm(); }}
+            onClick={() => {
+              setActiveTab("id-community");
+              resetForm();
+            }}
             className={`px-3 py-2 rounded-lg whitespace-nowrap transition-all ${
-              activeTab === 'id-community'
-                ? 'bg-red-900/60 text-red-300 border border-red-500/40 font-bold'
-                : 'text-slate-400 hover:text-white'
+              activeTab === "id-community"
+                ? "bg-red-900/60 text-red-300 border border-red-500/40 font-bold"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             🇮🇩 Komunitas ID
           </button>
           <button
             type="button"
-            onClick={() => { setActiveTab('my-ib'); resetForm(); }}
+            onClick={() => {
+              setActiveTab("my-ib");
+              resetForm();
+            }}
             className={`px-3 py-2 rounded-lg whitespace-nowrap transition-all ${
-              activeTab === 'my-ib'
-                ? 'bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40 font-bold'
-                : 'text-slate-400 hover:text-white'
+              activeTab === "my-ib"
+                ? "bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/40 font-bold"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             🇲🇾 IB Malaysia
           </button>
           <button
             type="button"
-            onClick={() => { setActiveTab('id-ib'); resetForm(); }}
+            onClick={() => {
+              setActiveTab("id-ib");
+              resetForm();
+            }}
             className={`px-3 py-2 rounded-lg whitespace-nowrap transition-all ${
-              activeTab === 'id-ib'
-                ? 'bg-rose-900/60 text-rose-300 border border-rose-500/40 font-bold'
-                : 'text-slate-400 hover:text-white'
+              activeTab === "id-ib"
+                ? "bg-rose-900/60 text-rose-300 border border-rose-500/40 font-bold"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             🇮🇩 IB Indonesia
           </button>
           <button
             type="button"
-            onClick={() => { setActiveTab('valetax'); resetForm(); }}
+            onClick={() => {
+              setActiveTab("valetax");
+              resetForm();
+            }}
             className={`px-3 py-2 rounded-lg whitespace-nowrap transition-all ${
-              activeTab === 'valetax'
-                ? 'bg-emerald-900/60 text-emerald-400 border border-emerald-500/40 font-bold'
-                : 'text-slate-400 hover:text-white'
+              activeTab === "valetax"
+                ? "bg-emerald-900/60 text-emerald-400 border border-emerald-500/40 font-bold"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             ⚡ OWLFX
@@ -197,12 +216,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             <span className="text-base">{meta.flag}</span>
             <span className="uppercase">{meta.path}</span>
           </div>
-          <h3 className="text-2xl font-extrabold text-white">
-            {meta.title}
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
-            {meta.desc}
-          </p>
+          <h3 className="text-2xl font-extrabold text-white">{meta.title}</h3>
+          <p className="text-xs sm:text-sm text-slate-300 mt-1">{meta.desc}</p>
         </div>
 
         {isSuccess ? (
@@ -211,10 +226,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto shadow-xl">
               <CheckCircle className="w-8 h-8" />
             </div>
-            <h4 className="text-xl font-bold text-white">Permohonan Berjaya Diterima!</h4>
+            <h4 className="text-xl font-bold text-white">
+              Permohonan Berjaya Diterima!
+            </h4>
             <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-              Terima kasih, <strong className="text-white">{fullName || 'Trader'}</strong>. Pegawai perhubungan
-              OWLFX Desk telah menghantar pautan pengesahan dan jemputan VIP melalui WhatsApp/Emel anda.
+              Terima kasih,{" "}
+              <strong className="text-white">{fullName || "Trader"}</strong>.
+              Pegawai perhubungan OWLFX Desk telah menghantar pautan pengesahan
+              dan jemputan VIP melalui WhatsApp/Emel anda.
             </p>
             <div className="pt-4 flex justify-center space-x-3">
               <button
@@ -284,7 +303,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder={activeTab.includes('id') ? '+62 812 3456 7890' : '+60 12 345 6789'}
+                    placeholder={
+                      activeTab.includes("id")
+                        ? "+62 812 3456 7890"
+                        : "+60 12 345 6789"
+                    }
                     className="w-full bg-slate-950 border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#D4AF37]"
                   />
                 </div>
@@ -300,7 +323,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     type="text"
                     value={stateOrCity}
                     onChange={(e) => setStateOrCity(e.target.value)}
-                    placeholder={activeTab.includes('id') ? 'cth: Surabaya / Jakarta' : 'cth: Kelantan / Selangor'}
+                    placeholder={
+                      activeTab.includes("id")
+                        ? "cth: Surabaya / Jakarta"
+                        : "cth: Kelantan / Selangor"
+                    }
                     className="w-full bg-slate-950 border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#D4AF37]"
                   />
                 </div>
@@ -342,8 +369,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             <div className="p-3 rounded-xl bg-slate-950/80 border border-white/5 flex items-start space-x-2 text-[11px] text-slate-400">
               <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
               <span>
-                Data anda dilindungi di bawah protokol penyulitan institusi. Pendaftaran di bawah MIB Valetax
-                melayakkan anda menerima rebat tunai secara terus ke akaun trade anda.
+                Data anda dilindungi di bawah protokol penyulitan institusi.
+                Pendaftaran di bawah MIB Valetax melayakkan anda menerima rebat
+                tunai secara terus ke akaun trade anda.
               </span>
             </div>
 
