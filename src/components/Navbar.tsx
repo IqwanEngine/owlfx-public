@@ -11,7 +11,7 @@ import {
   Globe2,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import { useLanguage } from "../context/LanguageContext";
 

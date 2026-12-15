@@ -11,7 +11,12 @@ import {
 } from "lucide-react";
 
 export type RegistrationTabType =
-  "my-community" | "id-community" | "my-ib" | "id-ib" | "valetax" | "lifestyle";
+  | "my-community"
+  | "id-community"
+  | "my-ib"
+  | "id-ib"
+  | "VT Market"
+  | "lifestyle";
 
 interface RegistrationModalProps {
   isOpen: boolean;
@@ -93,7 +98,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           flag: "🇮🇩",
           desc: "Akses program pengembangan IB Nusantara dengan dukungan materi workshop lengkap.",
         };
-      case "valetax":
+      case "VT Market":
         return {
           title: "Pembukaan Akaun Trading dibawah MIB & Lesen OWL ALGO",
           path: "/my/register",
@@ -197,11 +202,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           <button
             type="button"
             onClick={() => {
-              setActiveTab("valetax");
+              setActiveTab("VT Market");
               resetForm();
             }}
             className={`px-3 py-2 rounded-lg whitespace-nowrap transition-all ${
-              activeTab === "valetax"
+              activeTab === "VT Market"
                 ? "bg-emerald-900/60 text-emerald-400 border border-emerald-500/40 font-bold"
                 : "text-slate-400 hover:text-white"
             }`}
@@ -370,8 +375,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
               <span>
                 Data anda dilindungi di bawah protokol penyulitan institusi.
-                Pendaftaran di bawah MIB Valetax melayakkan anda menerima rebat
-                tunai secara terus ke akaun trade anda.
+                Pendaftaran di bawah MIB VT Market melayakkan anda menerima
+                rebat tunai secara terus ke akaun trade anda.
               </span>
             </div>
 

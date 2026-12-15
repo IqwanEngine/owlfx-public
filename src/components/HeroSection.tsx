@@ -1,47 +1,31 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
   Award,
-  BarChart3,
   Cpu,
+  GraduationCap,
+  Globe2,
   MapPin,
   ShieldCheck,
-  TrendingUp,
-  Users,
   Zap,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { LINKS, STATIC_PAGES } from "../data/links";
+import {
+  BentoCard,
+  OwlAlgoSimulator,
+  useScrollProgress,
+} from "./ui";
 
-// Bentuk trend hiasan. Gantikan dengan data sebenar dari API anda.
-const TRADER_TREND = [12, 14, 13, 17, 16, 19, 22, 21, 25, 27, 26, 30, 33, 35];
-const VOLUME_BARS = [38, 44, 41, 52, 49, 58, 61, 57, 66, 72, 70, 84];
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-function useLiveCount(start: number, intervalMs = 4500) {
-  const [count, setCount] = useState(start);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(
-      () => setCount((p) => p + Math.floor(Math.random() * 3) + 1),
-      intervalMs,
-    );
-    return () => clearInterval(id);
-  }, [intervalMs]);
-  return count;
-}
-
-const BentoCard: React.FC<{
-  className?: string;
-  children: React.ReactNode;
-}> = ({ className = "", children }) => (
-  <article
-    className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 p-5 sm:p-6
-      transition-[transform,border-color,background-color] duration-300 ease-out
-      hover:-translate-y-0.5 hover:border-white/[0.14] hover:bg-ink-800
-      motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${className}`}
-  >
-    {children}
-  </article>
+const LiveDot: React.FC = () => (
+  <span className="relative flex h-2 w-2 shrink-0" aria-hidden>
+    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
+    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+  </span>
 );
 
 const CardLabel: React.FC<{
@@ -57,59 +41,22 @@ const CardLabel: React.FC<{
   </div>
 );
 
-const Sparkline: React.FC<{ data: number[] }> = ({ data }) => {
-  const w = 240,
-    h = 64;
-  const max = Math.max(...data),
-    min = Math.min(...data);
-  const step = w / (data.length - 1);
-  const y = (v: number) => h - ((v - min) / (max - min)) * (h - 8) - 4;
-  const line = data
-    .map((v, i) => `${i ? "L" : "M"}${i * step},${y(v)}`)
-    .join(" ");
-  return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      preserveAspectRatio="none"
-      className="h-16 w-full"
-      aria-hidden
+/** Staggered line reveal for the headline. */
+const Line: React.FC<{
+  children: React.ReactNode;
+  delay: number;
+  className?: string;
+  reduce: boolean | null;
+}> = ({ children, delay, className = "", reduce }) => (
+  <span className={`block overflow-hidden pb-[0.08em] ${className}`}>
+    <motion.span
+      className="block"
+      initial={reduce ? false : { y: "105%", opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, delay, ease: EASE }}
     >
-      <path d={`${line} L${w},${h} L0,${h} Z`} className="fill-accent/[0.08]" />
-      <path
-        d={line}
-        className="fill-none stroke-accent"
-        strokeWidth={1.75}
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
-  );
-};
-
-const MiniBars: React.FC<{ data: number[] }> = ({ data }) => {
-  const max = Math.max(...data);
-  return (
-    <div className="flex h-14 items-end gap-1" aria-hidden>
-      {data.map((v, i) => (
-        <span
-          key={i}
-          style={{ height: `${(v / max) * 100}%` }}
-          className={`flex-1 rounded-sm transition-colors duration-300 ${
-            i === data.length - 1
-              ? "bg-accent"
-              : "bg-white/[0.08] group-hover:bg-white/[0.14]"
-          }`}
-        />
-      ))}
-    </div>
-  );
-};
-
-const LiveDot: React.FC = () => (
-  <span className="relative flex h-2 w-2 shrink-0" aria-hidden>
-    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping" />
-    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+      {children}
+    </motion.span>
   </span>
 );
 
@@ -119,7 +66,18 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreAlgo }) => {
   const { t } = useLanguage();
-  const traderCount = useLiveCount(5840);
+  const reduce = useReducedMotion();
+
+  // Daylight-style scroll choreography: the copy drifts up slowly while the
+  // visual panel scales back and lags behind (transform + opacity only).
+  const { ref, progress } = useScrollProgress<HTMLElement>([
+    "start start",
+    "end start",
+  ]);
+  const copyY = useTransform(progress, [0, 1], [0, -40]);
+  const panelY = useTransform(progress, [0, 1], [0, 70]);
+  const panelScale = useTransform(progress, [0, 1], [1, 0.94]);
+  const panelOpacity = useTransform(progress, [0, 0.9], [1, 0.35]);
 
   const trustBadges = [
     { icon: ShieldCheck, label: t.hero.badgeLiquidity },
@@ -127,57 +85,76 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreAlgo }) => {
     { icon: Award, label: t.hero.badgeLicensed },
   ];
 
+  const ctaFocus =
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950";
+
   return (
     <section
+      ref={ref}
       id="hero-section"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-ink-950 pb-20 pt-28 selection:bg-accent selection:text-ink-950 sm:pt-36 lg:pb-28"
+      className="relative isolate overflow-hidden pb-24 pt-28 selection:bg-accent selection:text-ink-950 sm:pt-36 sm:pb-32 lg:pb-40"
     >
-      {/* Latar: grid halus yang pudar + satu sumber cahaya lembut */}
+      {/* Soft fading grid — the only decorative layer (ambient colour lives in Layout) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_30%_30%,black,transparent)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/4 -z-10 h-[480px] w-[480px] rounded-full bg-accent/[0.06] blur-[120px]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_30%_30%,black,transparent)]"
       />
 
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-14 px-5 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* Kiri: mesej + tindakan */}
-        <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.02] py-1.5 pl-3 pr-4 font-mono text-[11px] uppercase tracking-[0.14em]">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-16 px-5 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+        {/* Left: message + actions */}
+        <motion.div
+          className="lg:col-span-6"
+          style={reduce ? undefined : { y: copyY }}
+        >
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="inline-flex items-center gap-3 rounded-full bg-white/[0.04] py-1.5 pl-3 pr-4 font-mono text-[11px] uppercase tracking-[0.14em]"
+          >
             <span className="flex items-center gap-2 text-emerald-300">
               <LiveDot />
               {t.hero.statusLive}
             </span>
             <span className="h-3 w-px bg-white/10" aria-hidden />
             <span className="text-zinc-400">{t.hero.ecosystem}</span>
-          </div>
+          </motion.div>
 
           <h1
             id="hero-heading"
-            className="mt-7 font-display text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.25rem]"
+            className="mt-8 font-display text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[4.25rem]"
           >
-            <span className="block">{t.hero.headline1}</span>
-            <span className="block text-accent">
+            <Line delay={0.1} reduce={reduce}>
+              {t.hero.headline1}
+            </Line>
+            <Line delay={0.22} reduce={reduce} className="text-accent">
               {t.hero.headline2} {t.hero.headline3}
-            </span>
+            </Line>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.4, ease: EASE }}
+            className="mt-7 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg"
+          >
             {t.hero.description}
-          </p>
+          </motion.p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.52, ease: EASE }}
+            className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+          >
+            {/* Malaysia → official Telegram channel (external, new tab) */}
             <a
               id="hero-cta-malaysia"
-              href="https://t.me/OWLfxPublicChannel"
+              href={LINKS.telegram}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-ink-950
-                transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98]
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
+              className={`group inline-flex items-center justify-center gap-2.5 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-ink-950 transition-[background-color,transform] duration-200 hover:bg-accent-hover active:scale-[0.98] focus-visible:ring-accent ${ctaFocus}`}
             >
               <span aria-hidden>🇲🇾</span>
               {t.hero.btnMalaysia}
@@ -187,12 +164,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreAlgo }) => {
               />
             </a>
 
+            {/* Indonesia → static page, plain <a> on purpose */}
             <a
               id="hero-cta-indonesia"
-              href="/id/register"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/[0.12] bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-white
-                transition-[border-color,background-color,transform] duration-200 hover:border-white/25 hover:bg-white/[0.06] active:scale-[0.98]
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950"
+              href={STATIC_PAGES.registerID}
+              className={`group inline-flex items-center justify-center gap-2.5 rounded-xl bg-white/[0.05] px-6 py-3.5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-white/[0.09] active:scale-[0.98] focus-visible:ring-white/40 ${ctaFocus}`}
             >
               <span aria-hidden>🇮🇩</span>
               {t.hero.btnIndonesia}
@@ -206,8 +182,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreAlgo }) => {
               id="hero-cta-algo-preview"
               type="button"
               onClick={onExploreAlgo}
-              className="group inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-zinc-400
-                transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-zinc-400 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
             >
               <Cpu
                 className="h-4 w-4 transition-colors group-hover:text-accent"
@@ -217,89 +192,83 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreAlgo }) => {
                 {t.hero.btnAlgoPreview}
               </span>
             </button>
-          </div>
+          </motion.div>
 
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/[0.06] pt-6">
+          <motion.ul
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm text-zinc-400"
+          >
             {trustBadges.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex items-center gap-2 text-sm text-zinc-400"
-              >
+              <li key={label} className="flex items-center gap-2">
                 <Icon className="h-4 w-4 text-zinc-500" aria-hidden />
                 {label}
               </li>
             ))}
-          </ul>
-        </div>
+          </motion.ul>
+        </motion.div>
 
-        {/* Kanan: metrik bento */}
-        <div
+        {/* Right: grounded ecosystem bento */}
+        <motion.div
           id="hero-metrics-ticker-bar"
-          className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:col-span-6"
+          style={
+            reduce
+              ? undefined
+              : { y: panelY, scale: panelScale, opacity: panelOpacity }
+          }
+          className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6"
         >
-          <BentoCard className="col-span-2">
-            <div className="flex items-start justify-between gap-4">
-              <CardLabel icon={Users}>{t.hero.statTraders}</CardLabel>
-              <span className="rounded-md border border-white/[0.08] px-2 py-0.5 font-mono text-[10px] tracking-wider text-zinc-400">
-                MY · ID
-              </span>
+          {/* OWL ALGO — interactive compact simulator */}
+          <BentoCard raised className="col-span-2 flex flex-col">
+            <div className="px-5 pt-5 sm:px-6 sm:pt-6">
+              <CardLabel icon={Cpu}>{t.hero.cardAlgoLabel}</CardLabel>
             </div>
-            <p
-              className="mt-5 font-mono text-4xl font-medium tabular-nums tracking-tight text-white sm:text-5xl"
-              aria-live="polite"
-            >
-              {traderCount.toLocaleString()}
-            </p>
-            <p className="mt-1.5 text-sm text-zinc-500">
-              {t.hero.statTradersSub}
-            </p>
-            <div className="mt-auto pt-6">
-              <Sparkline data={TRADER_TREND} />
+            <div className="mt-2 min-h-[290px] flex-1 sm:min-h-[330px]">
+              <OwlAlgoSimulator variant="compact" defaultTimeframe="M15" />
+            </div>
+            <div className="p-5 pt-3 sm:p-6 sm:pt-3">
+              <p className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                {t.hero.cardAlgoTitle}
+              </p>
+              <p className="mt-1.5 max-w-sm text-sm text-zinc-400">
+                {t.hero.cardAlgoSub}
+              </p>
             </div>
           </BentoCard>
 
-          <BentoCard className="col-span-1">
-            <CardLabel icon={BarChart3}>{t.hero.statWinrate}</CardLabel>
-            <p className="mt-5 font-mono text-3xl font-medium tabular-nums tracking-tight text-white sm:text-4xl">
-              84.2<span className="text-zinc-500">%</span>
+          <BentoCard className="col-span-1 flex flex-col p-5 sm:p-6">
+            <CardLabel icon={MapPin}>{t.hero.cardRoadLabel}</CardLabel>
+            <p className="mt-6 font-mono text-4xl font-medium tabular-nums tracking-tight text-white sm:text-5xl">
+              {t.hero.cardRoadValue}
             </p>
-            <p className="mt-1.5 text-sm text-zinc-500">
-              {t.hero.statWinrateSub}
-            </p>
-            <div className="mt-auto pt-6">
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
-                <div className="h-full w-[84.2%] rounded-full bg-emerald-400" />
-              </div>
-            </div>
-          </BentoCard>
-
-          <BentoCard className="col-span-1">
-            <CardLabel icon={MapPin}>Jelajah</CardLabel>
-            <p className="mt-5 font-mono text-3xl font-medium tabular-nums tracking-tight text-white sm:text-4xl">
-              14
-            </p>
-            <p className="mt-1.5 text-sm text-zinc-500">
-              Negeri · Ekspedisi Jelajah Kebangsaan
+            <p className="mt-2 text-sm leading-snug text-zinc-500">
+              {t.hero.cardRoadSub}
             </p>
           </BentoCard>
 
-          <BentoCard className="col-span-2">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <CardLabel icon={TrendingUp}>{t.hero.statVolume}</CardLabel>
-                <p className="mt-5 font-mono text-3xl font-medium tabular-nums tracking-tight text-white sm:text-4xl">
-                  $18.4M<span className="text-accent">+</span>
-                </p>
-                <p className="mt-1.5 text-sm text-zinc-500">
-                  {t.hero.statVolumeSub}
-                </p>
-              </div>
-              <div className="w-full sm:w-44">
-                <MiniBars data={VOLUME_BARS} />
-              </div>
-            </div>
+          <BentoCard className="col-span-1 flex flex-col p-5 sm:p-6">
+            <CardLabel icon={Globe2}>{t.hero.cardRegionLabel}</CardLabel>
+            <p className="mt-6 font-mono text-3xl font-medium tracking-tight text-white sm:text-4xl">
+              {t.hero.cardRegionValue}
+            </p>
+            <p className="mt-2 text-sm leading-snug text-zinc-500">
+              {t.hero.cardRegionSub}
+            </p>
           </BentoCard>
-        </div>
+
+          <BentoCard className="col-span-2 flex flex-col p-5 sm:p-6">
+            <CardLabel icon={GraduationCap}>
+              {t.hero.cardCommunityLabel}
+            </CardLabel>
+            <p className="mt-4 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">
+              {t.hero.cardCommunityTitle}
+            </p>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-500">
+              {t.hero.cardCommunitySub}
+            </p>
+          </BentoCard>
+        </motion.div>
       </div>
     </section>
   );

@@ -4,15 +4,10 @@
 import { useEffect, useState } from "react";
 import { Navbar } from "./Navbar";
 import { CommunityFooterSection } from "./CommunityFooterSection";
-import {
-  ShieldCheck,
-  Activity,
-  Cpu,
-  TrendingUp,
-  Zap,
-  Radio,
-} from "lucide-react";
+import { ShieldCheck, Radio } from "lucide-react";
 import { CommunityLinks } from "../types";
+import { useLanguage } from "../context/LanguageContext";
+import { Marquee } from "./ui";
 
 // ============================================================
 // TYPES
@@ -29,6 +24,7 @@ interface LayoutProps {
 // UTILITIES
 // ============================================================
 
+/** Real trading session derived from the UTC clock (not simulated). */
 function getMarketSession(): { label: string; color: string } {
   const utcHour = new Date().getUTCHours();
   if (utcHour >= 12 && utcHour < 16)
@@ -51,20 +47,8 @@ export function Layout({
   communityLinks,
   securityToast,
 }: LayoutProps) {
-  const [marketPhase, setMarketPhase] = useState<
-    "ACCUMULATION" | "MANIPULATION" | "EXPANSION"
-  >("EXPANSION");
+  const { t } = useLanguage();
   const [session, setSession] = useState(getMarketSession());
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  // ==== Reduced motion detection ====
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener?.("change", handler);
-    return () => mq.removeEventListener?.("change", handler);
-  }, []);
 
   // ==== Session refresh ====
   useEffect(() => {
@@ -72,136 +56,65 @@ export function Layout({
     return () => clearInterval(interval);
   }, []);
 
-  // ==== Market phase cycle ====
-  useEffect(() => {
-    if (reducedMotion) return;
-    const phases: Array<"ACCUMULATION" | "MANIPULATION" | "EXPANSION"> = [
-      "ACCUMULATION",
-      "MANIPULATION",
-      "EXPANSION",
-    ];
-    let idx = 2;
-    const interval = setInterval(() => {
-      idx = (idx + 1) % phases.length;
-      setMarketPhase(phases[idx]);
-    }, 12_000);
-    return () => clearInterval(interval);
-  }, [reducedMotion]);
+  const pillars = [
+    t.pillars.negeri,
+    t.pillars.ecosystem,
+    t.pillars.engine,
+    t.pillars.community,
+    t.pillars.ib,
+  ];
 
   return (
-    <div className="min-h-screen bg-[#06090e] text-[#E2E8F0] relative overflow-x-hidden w-full font-sans selection:bg-[#D4AF37] selection:text-black antialiased">
+    <div className="min-h-screen text-[#E2E8F0] relative overflow-x-hidden w-full font-sans selection:bg-[#D4AF37] selection:text-black antialiased">
       {/* ==================================================================== */}
-      {/* TIER-1 INSTITUTIONAL TICKER HUD BAR                                  */}
+      {/* KINETIC STATUS MARQUEE — grounded ecosystem pillars + real session   */}
       {/* ==================================================================== */}
       <aside
-        aria-label="Institutional Market Status"
-        className="relative z-50 w-full bg-slate-950/85 backdrop-blur-md border-b border-[#D4AF37]/20 select-none"
+        aria-label="OWLFX ecosystem"
+        className="relative z-50 flex w-full items-center gap-4 border-b border-white/[0.06] bg-[#06090e] px-3 py-1.5 font-mono text-[11px] tracking-wider select-none sm:px-6"
       >
-        <div className="flex items-center justify-between px-3 sm:px-6 py-1.5 text-[11px] font-mono tracking-wider">
-          {/* Left: scrollable ticker on mobile */}
-          <div className="relative flex-1 min-w-0">
-            {/* Mobile fade edges */}
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-slate-950 to-transparent sm:hidden z-10" />
-            <div className="flex items-center space-x-3 sm:space-x-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pr-8 sm:pr-0">
-              <div className="flex items-center space-x-1.5 text-emerald-400 snap-start shrink-0">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </span>
-                <span className="font-semibold whitespace-nowrap">
-                  ENGINE: ACTIVE
-                </span>
-              </div>
-
-              <div className="hidden sm:flex items-center space-x-2 text-slate-400 shrink-0">
-                <TrendingUp className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span className="whitespace-nowrap">
-                  ASSET:{" "}
-                  <strong className="text-amber-400">XAUUSD [GOLD]</strong>
-                </span>
-              </div>
-
-              <div className="flex items-center space-x-1.5 text-slate-400 shrink-0">
-                <Zap className="w-3 h-3 text-cyan-400" />
-                <span className="whitespace-nowrap">
-                  REGIME:{" "}
-                  <strong className="text-cyan-300 font-bold">
-                    {marketPhase}
-                  </strong>
-                </span>
-              </div>
-
-              {/* Session display — mobile friendly */}
-              <div className="flex items-center space-x-1.5 shrink-0">
-                <Radio className="w-3 h-3" style={{ color: session.color }} />
-                <span className="text-slate-400 whitespace-nowrap">
-                  SESSION:{" "}
-                  <strong
-                    className="font-bold"
-                    style={{ color: session.color }}
-                  >
-                    {session.label}
-                  </strong>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: static stats */}
-          <div className="flex items-center space-x-3 sm:space-x-4 text-slate-400 ml-3 shrink-0">
-            <div className="hidden md:flex items-center space-x-1.5">
-              <Cpu className="w-3 h-3 text-[#D4AF37]" />
-              <span>
-                CORE: <span className="text-slate-200">IQWAN_V3</span>
-              </span>
-            </div>
-            <div
-              className="flex items-center space-x-1.5 font-mono text-emerald-400"
-              aria-label="FPS: 60"
+        <Marquee
+          className="min-w-0 flex-1"
+          duration={45}
+          gap={32}
+          aria-label="OWLFX"
+        >
+          {pillars.map((label) => (
+            <span
+              key={label}
+              className="flex items-center gap-8 whitespace-nowrap uppercase text-slate-400"
             >
-              <Activity className="w-3 h-3 animate-pulse" />
-              <span className="tabular-nums">60 FPS</span>
-            </div>
-          </div>
+              <span>{label}</span>
+              <span className="h-1 w-1 rounded-full bg-[#D4AF37]/60" aria-hidden="true" />
+            </span>
+          ))}
+        </Marquee>
+
+        <div className="hidden shrink-0 items-center gap-1.5 text-slate-400 sm:flex">
+          <Radio className="h-3 w-3" style={{ color: session.color }} aria-hidden="true" />
+          <span className="whitespace-nowrap">
+            {t.ticker.session}:{" "}
+            <strong className="font-bold" style={{ color: session.color }}>
+              {session.label}
+            </strong>
+          </span>
         </div>
       </aside>
 
-      {/* GLOBAL INSTITUTIONAL AMBIENT BACKDROP (PURE CSS - ZERO JS OVERHEAD) */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        {/* 1. Cyber Quant Grid Pattern with Soft Radial Mask */}
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)
-            `,
-            backgroundSize: "40px 40px",
-            maskImage:
-              "radial-gradient(ellipse 75% 65% at 50% 35%, #000 40%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 75% 65% at 50% 35%, #000 40%, transparent 100%)",
-          }}
-        />
-
-        {/* 2. Top-Center Ambient Glow: Cyber Gold / Amber */}
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-gradient-to-b from-amber-500/18 via-amber-600/8 to-transparent rounded-full blur-[140px]" />
-
-        {/* 3. Mid-Left Ambient Accent: Deep Cyan */}
-        <div className="absolute top-[30%] -left-48 w-[550px] h-[550px] bg-cyan-500/10 rounded-full blur-[160px]" />
-
-        {/* 4. Bottom-Right Ambient Accent: Soft Gold Glow */}
-        <div className="absolute bottom-[10%] -right-48 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[170px]" />
-
-        {/* 5. Center Radial Depth Vignette */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 30%, transparent 0%, rgba(6, 9, 14, 0.6) 70%, #06090e 100%)",
-          }}
-        />
-      </div>
+      {/* GLOBAL AMBIENT LAYER — one composited gradient, colours shift per
+          section via the --tone-* variables (see Section + index.css).
+          No blur filters: a plain radial-gradient is nearly free on mobile. */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0"
+        aria-hidden="true"
+        style={{
+          backgroundImage: `
+            radial-gradient(60% 45% at 50% -5%, var(--tone-a), transparent 70%),
+            radial-gradient(45% 40% at 0% 55%, var(--tone-b), transparent 70%),
+            radial-gradient(45% 40% at 100% 95%, var(--tone-a), transparent 70%)
+          `,
+        }}
+      />
 
       {/* Main Nav */}
       <Navbar onOpenAdmin={onOpenAdmin} />

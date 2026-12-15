@@ -4,11 +4,11 @@ import { Image as ImageIcon, Sparkles } from 'lucide-react';
 // High-definition luxury fallback images that never fail CORS/hotlink
 export const LUXURY_FALLBACK_IMAGES = {
   ballroom: 'https://i.imgur.com/aCQ6hLX.jpg',
-  conference: 'https://drive.google.com/file/d/1tm2SG-Y3tJya5AjgYDkOipVLD3VyxZRX/view?usp=drive_link',
-  trading: 'https://drive.google.com/file/d/1tm2SG-Y3tJya5AjgYDkOipVLD3VyxZRX/view?usp=drive_link',
-  workshop: 'https://drive.google.com/file/d/1tm2SG-Y3tJya5AjgYDkOipVLD3VyxZRX/view?usp=drive_link',
-  gala: 'https://drive.google.com/file/d/1tm2SG-Y3tJya5AjgYDkOipVLD3VyxZRX/view?usp=drive_link',
-  default: 'https://drive.google.com/file/d/1tm2SG-Y3tJya5AjgYDkOipVLD3VyxZRX/view?usp=drive_link'
+  conference: 'https://i.imgur.com/aCQ6hLX.jpg',
+  trading: 'https://i.imgur.com/aCQ6hLX.jpg',
+  workshop: 'https://i.imgur.com/aCQ6hLX.jpg',
+  gala: 'https://i.imgur.com/aCQ6hLX.jpg',
+  default: 'https://i.imgur.com/aCQ6hLX.jpg'
 };
 
 interface ShimmerImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
@@ -79,9 +79,6 @@ export const ShimmerImage: React.FC<ShimmerImageProps> = ({
   return (
     <div
       className={`relative overflow-hidden ${containerClassName}`}
-      onContextMenu={(e) => e.preventDefault()}
-      onDragStart={(e) => e.preventDefault()}
-      onAuxClick={(e) => e.preventDefault()}
     >
       {/* Shimmer Skeleton during loading */}
       {!imgLoaded && !imgError && (
@@ -131,10 +128,7 @@ export const ShimmerImage: React.FC<ShimmerImageProps> = ({
         // @ts-ignore fetchPriority support in React
         fetchPriority={priority ? 'high' : 'auto'}
         referrerPolicy="no-referrer"
-        crossOrigin="anonymous"
-        onContextMenu={(e) => e.preventDefault()}
-        onDragStart={(e) => e.preventDefault()}
-        onAuxClick={(e) => e.preventDefault()}
+        draggable={false}
         onLoad={handleLoad}
         onError={handleError}
         className={`${imageClassName} select-none transition-opacity duration-500 ease-out ${

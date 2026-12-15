@@ -15,7 +15,10 @@ import {
   Radio,
   Sparkles,
 } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
+import { LINKS, WHATSAPP_DEFAULT } from "../data/links";
+import { useLanguage } from "../context/LanguageContext";
+import { sectionCopy } from "../i18n/translations";
 
 // ============================================================
 // TYPES
@@ -52,36 +55,20 @@ function FooterSocialButton({ href, label, icon }: FooterButtonProps) {
       className="
         group relative flex items-center justify-between
         overflow-hidden rounded-2xl
-        border border-white/[0.07]
-        bg-[#0B111B]
+        bg-white/[0.04]
         px-5 py-5
         transition-colors duration-300
-        hover:border-amber-400/30
-        hover:bg-[#101A28]
-        shadow-[0_8px_30px_rgba(0,0,0,0.18)]
-        hover:shadow-[0_12px_35px_rgba(0,0,0,0.35)]
+        hover:bg-white/[0.07]
       "
     >
-      {/* Subtle background glow */}
-      <div
-        className="
-        absolute -right-12 -top-12
-        h-32 w-32 rounded-full
-        bg-amber-400/[0.06] blur-3xl
-        transition-all duration-500
-        group-hover:bg-amber-400/[0.14]
-      "
-      />
-
       <div className="relative z-10 flex items-center gap-4">
         <div
           className="
           flex h-11 w-11 items-center justify-center
-          rounded-xl border border-white/[0.07]
-          bg-white/[0.035]
+          rounded-xl
+          bg-white/[0.05]
           text-slate-300
           transition-all duration-300
-          group-hover:border-amber-400/30
           group-hover:bg-amber-400/10
           group-hover:text-amber-400
         "
@@ -204,6 +191,8 @@ export const CommunityFooterSection: React.FC<CommunityFooterSectionProps> = ({
   communityLinks,
   onOpenAdmin,
 }) => {
+  const { t, language } = useLanguage();
+  const fc = sectionCopy[language].foot;
   const [imgError, setImgError] = useState(false);
   const reducedMotion = useReducedMotion();
 
@@ -212,20 +201,19 @@ export const CommunityFooterSection: React.FC<CommunityFooterSectionProps> = ({
   // ----------------------------------------------------------
 
   const telegramUrl =
-    communityLinks.telegramVip || "https://t.me/OWLfxPublicChannel";
+    communityLinks.telegramVip || LINKS.telegram;
 
   const whatsAppUrl =
-    communityLinks.whatsAppCareline ||
-    "http://wasap.my/+60102263677/(Website)Hai,%20saya%20nak%20tahu%20lebih%20mendalam%20tentang%20OWLFX";
+    communityLinks.whatsAppCareline || WHATSAPP_DEFAULT;
 
   const tiktokUrl =
-    communityLinks.tiktok || "https://www.tiktok.com/@wan.owlfx";
+    communityLinks.tiktok || LINKS.tiktok;
 
   const youtubeUrl =
-    communityLinks.youtube || "https://www.youtube.com/@owlfx.official";
+    communityLinks.youtube || LINKS.youtube;
 
   const instagramUrl =
-    communityLinks.instagram || "https://www.instagram.com/wan.owlfx";
+    communityLinks.instagram || LINKS.instagram;
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -263,27 +251,6 @@ export const CommunityFooterSection: React.FC<CommunityFooterSectionProps> = ({
         "
         />
 
-        {/* Gold light */}
-        <div
-          className="
-          absolute -top-40 left-1/2
-          -translate-x-1/2
-          w-[700px] h-[350px]
-          rounded-full bg-amber-500/[0.07]
-          blur-[130px]
-        "
-        />
-
-        {/* Blue light */}
-        <div
-          className="
-          absolute bottom-0 -right-40
-          w-[450px] h-[450px]
-          rounded-full bg-cyan-500/[0.045]
-          blur-[130px]
-        "
-        />
-
         {/* Bottom fade */}
         <div
           className="
@@ -312,12 +279,9 @@ export const CommunityFooterSection: React.FC<CommunityFooterSectionProps> = ({
           transition={{ duration: 0.65 }}
           className="
             relative overflow-hidden
-            rounded-3xl
-            border border-amber-400/[0.18]
-            bg-gradient-to-br
-            from-[#111722] via-[#0A1019] to-[#080C13]
+            surface-raised
+            bg-gradient-to-br from-amber-400/[0.06] to-transparent
             p-6 sm:p-9 lg:p-10
-            shadow-[0_25px_70px_rgba(0,0,0,0.35)]
           "
         >
           {/* Top gold line */}
@@ -326,16 +290,6 @@ export const CommunityFooterSection: React.FC<CommunityFooterSectionProps> = ({
             absolute top-0 left-[10%] right-[10%]
             h-px bg-gradient-to-r
             from-transparent via-amber-400/80 to-transparent
-          "
-          />
-
-          {/* Decorative glow */}
-          <div
-            className="
-            absolute -right-20 -top-32
-            w-80 h-80 rounded-full
-            bg-amber-400/[0.07] blur-[90px]
-            pointer-events-none
           "
           />
 
@@ -412,7 +366,7 @@ export const CommunityFooterSection: React.FC<CommunityFooterSectionProps> = ({
                   text-emerald-400
                 "
                 >
-                  OWLFX COMMUNITY NETWORK
+                  {t.footer.badge}
                 </span>
               </div>
 
@@ -445,8 +399,7 @@ export const CommunityFooterSection: React.FC<CommunityFooterSectionProps> = ({
                 max-w-xl mx-auto lg:mx-0
               "
               >
-                Sertai ekosistem OWLFX untuk mendapatkan akses kepada analisis
-                pasaran, komuniti trader dan sokongan pelanggan.
+                {fc.desc}
               </p>
 
               <div
@@ -742,10 +695,7 @@ export const CommunityFooterSection: React.FC<CommunityFooterSectionProps> = ({
               text-slate-600
             "
             >
-              PENAFIAN RISIKO: Perdagangan instrumen kewangan dan derivatif
-              melibatkan risiko kerugian modal yang signifikan dan tidak sesuai
-              untuk semua pelabur. Prestasi lalu bukan jaminan keputusan masa
-              hadapan. Sila fahami risiko sebelum membuat keputusan perdagangan.
+              {fc.disclaimer}
             </p>
           </div>
 

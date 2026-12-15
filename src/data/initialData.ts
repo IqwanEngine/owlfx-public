@@ -1,3 +1,4 @@
+import { LINKS, WHATSAPP_DEFAULT } from "./links";
 import {
   RoadtourStateData,
   IBRegionData,
@@ -24,12 +25,11 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
 };
 
 export const INITIAL_COMMUNITY_LINKS: CommunityLinks = {
-  telegramVip: "https://t.me/OWLfxPublicChannel",
-  whatsAppCareline:
-    "http://wasap.my/+60102263677/(Website)Hai,%20saya%20nak%20tahu%20lebih%20mendalam%20tentang%20OWLFX",
-  tiktok: "https://www.tiktok.com/@wan.owlfx",
-  youtube: "https://www.youtube.com/@owlfx.official",
-  instagram: "https://www.instagram.com/wan.owlfx",
+  telegramVip: LINKS.telegram,
+  whatsAppCareline: WHATSAPP_DEFAULT,
+  tiktok: LINKS.tiktok,
+  youtube: LINKS.youtube,
+  instagram: LINKS.instagram,
 };
 
 export const INITIAL_ROADTOUR_1_STATES: RoadtourStateData[] = [
@@ -133,7 +133,7 @@ export const INITIAL_ROADTOUR_1_STATES: RoadtourStateData[] = [
     attendees: "40+ Traders",
     status: "completed",
     highlight:
-      "Pelancaran Valetax MIB Node & Sistem Pengagihan Rebat Automatik",
+      "Pelancaran VT Market MIB Node & Sistem Pengagihan Rebat Automatik",
     coverImage:
       "https://owlfx.online/cdn/shop/files/WhatsApp_Image_2026-05-11_at_01.06.58_ef864d9e-f6a5-4956-88e4-6850fe995626.jpg?v=1778819877&width=900",
     gallery: [
