@@ -21,6 +21,7 @@ export interface Translation {
     description: string;
     btnMalaysia: string;
     btnIndonesia: string;
+    btnRegisterAlgo: string;
     btnAlgoPreview: string;
     badgeLiquidity: string;
     badgeExecution: string;
@@ -242,6 +243,7 @@ export const translations: Record<"MY" | "EN", Translation> = {
         "Kombinasi ketepatan algoritma kuantitatif dan pelaksanaan elit. Kami mengintegrasikan sistem pengagihan rebat automatik dan infrastruktur berprestasi tinggi untuk komuniti trader di Malaysia & Indonesia.",
       btnMalaysia: "Sertai Komuniti Malaysia",
       btnIndonesia: "Pendaftaran Indonesia",
+      btnRegisterAlgo: "Register Owl-Algo",
       btnAlgoPreview: "Pratonton OWL ALGO",
       badgeLiquidity: "Likuiditi Pelbagai Aset",
       badgeExecution: "Presisi Pelaksanaan Tinggi",
@@ -520,6 +522,7 @@ export const translations: Record<"MY" | "EN", Translation> = {
         "Where quantitative precision meets elite execution. Automated rebate distribution and high-performance algorithms built for traders across Malaysia & Indonesia.",
       btnMalaysia: "Join Malaysia Community",
       btnIndonesia: "Indonesia Registration",
+      btnRegisterAlgo: "Register Owl-Algo",
       btnAlgoPreview: "OWL ALGO Preview",
       badgeLiquidity: "Multi-Asset Liquidity",
       badgeExecution: "High Precision Execution",

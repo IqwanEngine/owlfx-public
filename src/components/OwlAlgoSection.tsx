@@ -475,7 +475,7 @@ export const OwlAlgoSection: React.FC<OwlAlgoSectionProps> = ({
                 label={t.home.algoVisualLabel}
                 className="absolute inset-0"
               >
-                <div className="h-full w-full px-6 pb-20 pt-14">
+                <div className="h-full w-full px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-14">
                   <AlgoChart />
                 </div>
               </LoopVideo>

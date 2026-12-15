@@ -164,14 +164,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreAlgo }) => {
               />
             </a>
 
-            {/* Indonesia → static page, plain <a> on purpose */}
+            {/* Register Owl-Algo → static page, plain <a> on purpose */}
             <a
-              id="hero-cta-indonesia"
-              href={STATIC_PAGES.registerID}
+              id="hero-cta-register-algo"
+              href={STATIC_PAGES.registerMY}
               className={`group inline-flex items-center justify-center gap-2.5 rounded-xl bg-white/[0.05] px-6 py-3.5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-white/[0.09] active:scale-[0.98] focus-visible:ring-white/40 ${ctaFocus}`}
             >
-              <span aria-hidden>🇮🇩</span>
-              {t.hero.btnIndonesia}
+              <Cpu className="h-4 w-4 text-accent" aria-hidden />
+              {t.hero.btnRegisterAlgo}
               <ArrowRight
                 className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden

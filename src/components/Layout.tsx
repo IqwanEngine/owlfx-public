@@ -7,7 +7,7 @@ import { CommunityFooterSection } from "./CommunityFooterSection";
 import { ShieldCheck, Radio } from "lucide-react";
 import { CommunityLinks } from "../types";
 import { useLanguage } from "../context/LanguageContext";
-import { Marquee } from "./ui";
+import { GoldPlexusBackground, Marquee } from "./ui";
 
 // ============================================================
 // TYPES
@@ -115,6 +115,9 @@ export function Layout({
           `,
         }}
       />
+
+      {/* Liquid-gold plexus (3-layer depth field) over the tonal tint */}
+      <GoldPlexusBackground />
 
       {/* Main Nav */}
       <Navbar onOpenAdmin={onOpenAdmin} />

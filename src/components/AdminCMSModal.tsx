@@ -5,7 +5,6 @@ import {
   RoadtourStateData,
   IBRegionData,
   CommunityLinks,
-  Region,
   LiveEventAlertData,
   SiteContent
 } from '../types';
@@ -20,15 +19,12 @@ import {
   Image as ImageIcon,
   MapPin,
   Calendar,
-  Link2,
   LogOut,
   AlertTriangle,
-  Database,
   RefreshCw,
   Edit3,
   Shield,
   Radio,
-  Bell,
   Zap,
   Eye,
   EyeOff,
@@ -37,15 +33,11 @@ import {
   Monitor,
   Camera,
   Archive,
-  Layers,
   Sparkles,
   Share2,
-  Users,
-  ExternalLink,
   Sliders,
   Check
 } from 'lucide-react';
-import { StateFlagGraphic } from './RoadtourSection';
 
 export interface AdminCMSModalProps {
   isOpen: boolean;
@@ -89,30 +81,16 @@ function AdminMovingButton({
   disabled = false,
   className = ''
 }: AdminMovingButtonProps) {
-  const isGold = variant === 'gold';
-  const isEmerald = variant === 'emerald';
-  const isRose = variant === 'rose';
-  const isCyan = variant === 'cyan';
-
-  const strokeColor = isGold
-    ? '#D4AF37'
-    : isEmerald
-    ? '#10B981'
-    : isRose
-    ? '#F43F5E'
-    : isCyan
-    ? '#06B6D4'
-    : '#94A3B8';
-
-  const baseStyle = isGold
-    ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-[#D4AF37] text-slate-950 font-black shadow-[0_0_20px_rgba(245,158,11,0.25)]'
-    : isEmerald
-    ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 text-slate-950 font-bold shadow-[0_0_20px_rgba(16,185,129,0.25)]'
-    : isRose
-    ? 'bg-gradient-to-r from-rose-700 via-red-600 to-rose-800 text-white font-bold shadow-[0_0_20px_rgba(244,63,94,0.25)]'
-    : isCyan
-    ? 'bg-gradient-to-r from-cyan-600 via-sky-500 to-blue-600 text-white font-bold shadow-[0_0_20px_rgba(6,182,212,0.25)]'
-    : 'bg-slate-900 border border-white/10 hover:border-white/25 text-slate-300 hover:text-white font-medium';
+  const tone =
+    variant === 'gold'
+      ? 'bg-amber-400 text-slate-950 hover:bg-amber-300 font-semibold'
+      : variant === 'emerald'
+      ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 font-semibold'
+      : variant === 'rose'
+      ? 'bg-rose-600 text-white hover:bg-rose-500 font-semibold'
+      : variant === 'cyan'
+      ? 'bg-cyan-500 text-slate-950 hover:bg-cyan-400 font-semibold'
+      : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:bg-white/[0.08] hover:text-white font-medium';
 
   return (
     <button
@@ -120,63 +98,10 @@ function AdminMovingButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`group relative overflow-hidden rounded-xl px-4 py-2.5 flex items-center justify-center space-x-2 text-xs font-mono uppercase tracking-wider transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none ${baseStyle} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer ${tone} ${className}`}
     >
-      {!disabled && (
-        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-30 group-hover:opacity-60 transition-opacity">
-          <div className="absolute inset-0 flex items-end justify-between px-2 pb-0.5 gap-1">
-            {[35, 70, 45, 80, 50, 95, 40, 75, 55, 90, 60, 85].map((h, i) => (
-              <motion.div
-                key={i}
-                className="w-[2px] rounded-t-sm"
-                style={{ backgroundColor: i % 2 === 0 ? '#10B981' : '#EF4444' }}
-                animate={{
-                  height: [
-                    `${Math.max(15, h * 0.3)}%`,
-                    `${Math.min(95, h * 0.95)}%`,
-                    `${Math.max(20, h * 0.4)}%`
-                  ]
-                }}
-                transition={{
-                  repeat: Infinity,
-                  duration: 1.5 + (i % 4) * 0.25,
-                  ease: 'easeInOut',
-                  repeatType: 'reverse',
-                  delay: i * 0.05
-                }}
-              />
-            ))}
-          </div>
-
-          <svg
-            className="absolute inset-0 w-[200%] h-full stroke-current"
-            style={{ color: strokeColor }}
-            viewBox="0 0 500 50"
-            preserveAspectRatio="none"
-          >
-            <motion.path
-              d="M 0 30 Q 30 10, 60 25 T 120 20 T 180 35 T 240 15 T 300 30 T 360 10 T 420 25 T 480 20 T 540 30"
-              fill="none"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeDasharray="4 2"
-              animate={{ x: [0, -250] }}
-              transition={{
-                repeat: Infinity,
-                duration: 4,
-                ease: 'linear'
-              }}
-            />
-          </svg>
-
-          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/30" />
-        </div>
-      )}
-
-      <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full duration-1000 bg-gradient-to-r from-transparent via-white/20 to-transparent transform skew-x-12 transition-transform ease-out pointer-events-none" />
-
-      {icon && <span className="relative z-10 shrink-0">{icon}</span>}
-      <span className="relative z-10 drop-shadow-sm font-bold">{label}</span>
+      {icon}
+      <span>{label}</span>
     </button>
   );
 }
@@ -210,13 +135,10 @@ export const AdminCMSModal: React.FC<AdminCMSModalProps> = ({
   statesV2Data,
   statesV1Data,
   onUpdateStatesV2Data,
-  onUpdateStatesV1Data,
   statesData,
   onUpdateStatesData,
   siteContent,
   onUpdateSiteContent,
-  ibData,
-  onUpdateIBData,
   communityLinks,
   onUpdateCommunityLinks,
   onResetDefaults,
@@ -758,67 +680,104 @@ export const AdminCMSModal: React.FC<AdminCMSModalProps> = ({
   }
 
   // -------------------------------------------------------------
-  // RENDER: EXPANSIVE HIGH-END DASHBOARD OVERLAY (MAX-W-7XL)
+  // RENDER: COMPACT DASHBOARD (fits 100% zoom)
   // -------------------------------------------------------------
+  const lbl = 'mb-1 block text-[11px] font-medium text-slate-400';
+  const inp =
+    'h-9 w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 text-xs text-white placeholder-slate-600 focus:border-amber-400/60 focus:outline-none';
+  const area =
+    'w-full resize-none rounded-lg border border-white/10 bg-white/[0.04] p-2.5 text-xs text-white placeholder-slate-600 focus:border-amber-400/60 focus:outline-none';
+  const btnPrimary =
+    'inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-amber-400 px-4 text-xs font-semibold text-slate-950 transition-colors hover:bg-amber-300 cursor-pointer';
+  const btnGhost =
+    'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-slate-300 transition-colors hover:bg-white/[0.08] hover:text-white cursor-pointer';
+  const sectionTitle = 'flex items-center gap-2 text-xs font-semibold text-white';
+
+  const TABS: Array<{ key: typeof activeTab; label: string; icon: React.ReactNode }> = [
+    { key: 'alert-news', label: '1. Alert & Class News', icon: <Radio className="h-3.5 w-3.5" /> },
+    { key: 'roadtour-v2', label: '2. Roadtour 2.0 (Active)', icon: <Camera className="h-3.5 w-3.5" /> },
+    { key: 'roadtour-v1', label: '3. Roadtour 1.0 (Archive)', icon: <Archive className="h-3.5 w-3.5" /> },
+    { key: 'site-matrix', label: '4. Site Content & Social', icon: <Share2 className="h-3.5 w-3.5" /> },
+  ];
+
+  const statePill = (
+    st: RoadtourStateData,
+    selected: boolean,
+    onPick: () => void,
+    accent: 'gold' | 'slate'
+  ) => (
+    <button
+      key={st.id}
+      type="button"
+      onClick={onPick}
+      aria-pressed={selected}
+      className={`flex h-11 min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-left transition-colors ${
+        selected
+          ? accent === 'gold'
+            ? 'bg-amber-400/15 ring-1 ring-amber-400/60'
+            : 'bg-white/10 ring-1 ring-white/30'
+          : 'bg-white/[0.04] hover:bg-white/[0.08]'
+      }`}
+    >
+      <span
+        className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+          selected && accent === 'gold' ? 'bg-amber-400 text-slate-950' : 'bg-white/10 text-slate-200'
+        }`}
+      >
+        {st.code}
+      </span>
+      <span className="min-w-0 leading-tight">
+        <span className="block truncate text-[11px] font-medium text-white">{st.name}</span>
+        <span className="block text-[10px] text-slate-500">{st.gallery?.length || 0} Foto</span>
+      </span>
+    </button>
+  );
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 lg:p-6 bg-black/90 backdrop-blur-2xl animate-in fade-in duration-300">
-      {/* Toast Notification */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 sm:p-4">
+      {/* Toast */}
       <AnimatePresence>
         {toastMessage && (
           <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="fixed top-6 z-[60] px-5 py-3 rounded-2xl bg-[#0F172A] border border-[#D4AF37]/50 text-white font-mono text-xs sm:text-sm font-bold shadow-[0_10px_35px_rgba(212,175,55,0.35)] flex items-center gap-2.5"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            className="fixed top-4 z-[60] flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-xs font-medium text-white shadow-xl ring-1 ring-amber-400/40"
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
             <span>{toastMessage}</span>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <div className="w-full max-w-7xl h-[94vh] flex flex-col rounded-3xl bg-[#070B14] border border-white/10 shadow-[0_25px_80px_rgba(0,0,0,0.95)] overflow-hidden relative">
-        {/* Top Glowing Laser Horizon */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent shadow-[0_0_12px_#D4AF37]" />
-
-        {/* --------------------------------------------------------- */}
-        {/* 1. TOP HEADER: Status, Actions, Exit                      */}
-        {/* --------------------------------------------------------- */}
-        <header className="px-5 py-3.5 sm:px-8 border-b border-white/10 bg-slate-950/90 flex flex-wrap items-center justify-between gap-4 shrink-0">
-          <div className="flex items-center space-x-3.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-500/5 border border-amber-500/30 flex items-center justify-center text-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-              <Shield className="w-5 h-5 text-[#D4AF37]" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h2 className="text-sm sm:text-base font-black text-white tracking-wider font-mono uppercase">
-                  OWLFX ADMIN CONTROL PANEL
-                </h2>
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-bold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Status: [System Online]
-                </span>
-              </div>
-              <p className="text-[10px] sm:text-[11px] text-slate-400 font-mono">
-                Konsol Operasi Institusi • {dbSyncTime}
-              </p>
-            </div>
+      <div className="flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f17] shadow-2xl">
+        {/* 1. Slim top bar */}
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-5 py-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-400/10 text-[#D4AF37]">
+              <Shield className="h-4 w-4" />
+            </span>
+            <h2 className="truncate text-sm font-bold tracking-tight text-white">OWLFX ADMIN CONTROL PANEL</h2>
+            <span className="hidden items-center gap-1.5 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400 sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Online
+            </span>
+            {dbSyncTime !== 'Online' && (
+              <span className="hidden text-[11px] text-slate-500 md:inline">{dbSyncTime}</span>
+            )}
           </div>
 
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            {/* Sync Database Button */}
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={handleSyncDatabase}
               disabled={isSyncingDb}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/10 text-xs font-mono font-medium flex items-center space-x-1.5 transition-colors cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-slate-300 transition-colors hover:bg-white/[0.08] hover:text-white cursor-pointer"
               title="Segerakkan data dengan pelayan awan"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#D4AF37] ${isSyncingDb ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 text-[#D4AF37] ${isSyncingDb ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Sync Database</span>
             </button>
-
-            {/* Reset Defaults Button */}
             <button
               type="button"
               onClick={() => {
@@ -827,607 +786,431 @@ export const AdminCMSModal: React.FC<AdminCMSModalProps> = ({
                   showToast('Semua data dipulihkan ke tetapan lalai.');
                 }
               }}
-              className="px-2.5 py-1.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 text-slate-400 hover:text-rose-400 border border-white/5 text-xs font-mono flex items-center space-x-1 transition-colors cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-slate-400 transition-colors hover:text-rose-400 cursor-pointer"
               title="Pulihkan data lalai"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Reset</span>
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Reset</span>
             </button>
-
-            {/* Sign Out */}
             <button
               type="button"
               onClick={handleSignOutClick}
-              className="px-2.5 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/30 text-xs font-mono flex items-center space-x-1 transition-colors cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 text-xs font-medium text-rose-300 transition-colors hover:bg-rose-500/20 cursor-pointer"
               title="Log Keluar Sesi Pentadbir"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Keluar</span>
             </button>
-
-            {/* Close Button */}
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
               title="Tutup Panel Kawalan"
               aria-label="Tutup"
             >
-              <X className="w-5 h-5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </header>
 
-        {/* --------------------------------------------------------- */}
-        {/* 2. NAVIGATION TABS (Prioritized by Operation)             */}
-        {/* --------------------------------------------------------- */}
-        <nav className="px-5 sm:px-8 border-b border-white/10 bg-[#090E1A] flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2.5 shrink-0 scrollbar-none">
-          <button
-            type="button"
-            onClick={() => setActiveTab('alert-news')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer ${
-              activeTab === 'alert-news'
-                ? 'bg-amber-500/20 text-[#D4AF37] border border-[#D4AF37]/50 shadow-[0_0_15px_rgba(212,175,55,0.2)]'
-                : 'bg-slate-900/60 text-slate-400 hover:text-slate-200 border border-white/5'
-            }`}
-          >
-            <Radio className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-            <span>1. Alert & Class News</span>
-            <span className="w-2 h-2 rounded-full bg-amber-400" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('roadtour-v2')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer ${
-              activeTab === 'roadtour-v2'
-                ? 'bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/50 shadow-[0_0_15px_rgba(212,175,55,0.2)]'
-                : 'bg-slate-900/60 text-slate-400 hover:text-slate-200 border border-white/5'
-            }`}
-          >
-            <Camera className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>2. Roadtour 2.0 (Active Season)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('roadtour-v1')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer ${
-              activeTab === 'roadtour-v1'
-                ? 'bg-slate-800 text-slate-100 border border-white/20 shadow-md'
-                : 'bg-slate-900/60 text-slate-500 hover:text-slate-300 border border-white/5'
-            }`}
-          >
-            <Archive className="w-3.5 h-3.5 text-slate-400" />
-            <span>3. Roadtour 1.0 (Archived & Locked)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('site-matrix')}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer ${
-              activeTab === 'site-matrix'
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-[0_0_15px_rgba(6,182,212,0.2)]'
-                : 'bg-slate-900/60 text-slate-400 hover:text-slate-200 border border-white/5'
-            }`}
-          >
-            <Share2 className="w-3.5 h-3.5 text-cyan-400" />
-            <span>4. Site Content & Social Matrix</span>
-          </button>
+        {/* 2. Single-row tab strip */}
+        <nav
+          role="tablist"
+          aria-label="Admin"
+          className="no-scrollbar flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-white/[0.08] bg-white/[0.02] px-5 py-2"
+        >
+          {TABS.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                activeTab === tab.key
+                  ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/40'
+                  : 'text-slate-400 hover:bg-white/[0.06] hover:text-slate-200'
+              }`}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          ))}
         </nav>
 
-        {/* --------------------------------------------------------- */}
-        {/* 3. MAIN WORKSPACE CONTENT AREA                            */}
-        {/* --------------------------------------------------------- */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
-
-          {/* ======================================================= */}
-          {/* TAB 1: LIVE ALERT & NEWS TICKER MANAGEMENT               */}
-          {/* ======================================================= */}
+        {/* 3. Workspace */}
+        <main className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
+          {/* ===================== TAB 1 ===================== */}
           {activeTab === 'alert-news' && (
-            <div className="space-y-8 animate-in fade-in duration-200">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                {/* LEFT: CONFIGURATION FORM */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div className="p-6 rounded-3xl bg-slate-950/80 border border-white/10 space-y-5">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                      <div>
-                        <h3 className="text-base font-bold text-white flex items-center gap-2">
-                          <Radio className="w-4 h-4 text-amber-400" />
-                          <span>Kawalan Pengumuman & Notifikasi Kelas Langsung</span>
-                        </h3>
-                        <p className="text-xs text-slate-400 font-mono mt-0.5">
-                          Urus kad pengumuman terapung di sudut kanan bawah laman web.
-                        </p>
-                      </div>
-
-                      {editingAlertId && (
-                        <button
-                          type="button"
-                          onClick={resetAlertForm}
-                          className="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono hover:text-white cursor-pointer"
-                        >
-                          Batal Edit
-                        </button>
-                      )}
+            <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-7">
+                <form onSubmit={handleSaveOrUpdateAlert} className="surface space-y-3 p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
+                    <div>
+                      <h3 className={sectionTitle}>
+                        <Radio className="h-3.5 w-3.5 text-amber-400" />
+                        Kawalan Pengumuman & Notifikasi Kelas Langsung
+                      </h3>
+                      <p className="mt-0.5 text-[11px] text-slate-500">
+                        Urus kad pengumuman terapung di sudut kanan bawah laman web.
+                      </p>
                     </div>
-
-                    <form onSubmit={handleSaveOrUpdateAlert} className="space-y-4">
-                      {/* Event Title */}
-                      <div>
-                        <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                          Tajuk Acara / Kelas * :
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={alertEventName}
-                          onChange={(e) => setAlertEventName(e.target.value)}
-                          placeholder="cth: Exclusive Scalping Masterclass 2026"
-                          className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none font-mono"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {/* Target State */}
-                        <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Negeri / Wilayah:
-                          </label>
-                          <select
-                            value={alertState}
-                            onChange={(e) => setAlertState(e.target.value)}
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3 py-2.5 text-xs text-white font-mono focus:outline-none"
-                          >
-                            {MALAYSIAN_STATES.map((st) => (
-                              <option key={st} value={st}>
-                                {st}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        {/* Location / Hotel */}
-                        <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Lokasi / Nama Dewan * :
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            value={alertLocation}
-                            onChange={(e) => setAlertLocation(e.target.value)}
-                            placeholder="cth: Mandarin Oriental Kuala Lumpur"
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none font-mono"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {/* Date & Time */}
-                        <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Tarikh & Masa * :
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            value={alertDate}
-                            onChange={(e) => setAlertDate(e.target.value)}
-                            placeholder="cth: 15 Mac 2026, 8:00 PM"
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none font-mono"
-                          />
-                        </div>
-
-                        {/* Quota / Seats */}
-                        <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Kuota / Baki Kerusi:
-                          </label>
-                          <input
-                            type="text"
-                            value={alertQuota}
-                            onChange={(e) => setAlertQuota(e.target.value)}
-                            placeholder="cth: Baki 12 Kerusi VIP"
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none font-mono"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {/* Poster Image URL */}
-                        <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Pautan Poster (URL Gambar):
-                          </label>
-                          <input
-                            type="url"
-                            value={alertImageUrl}
-                            onChange={(e) => setAlertImageUrl(e.target.value)}
-                            placeholder="https://i.imgur.com/... atau CDN"
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none font-mono"
-                          />
-                        </div>
-
-                        {/* Direct Registration URL */}
-                        <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Pautan Pendaftaran Khas:
-                          </label>
-                          <input
-                            type="text"
-                            value={alertRegistrationUrl}
-                            onChange={(e) => setAlertRegistrationUrl(e.target.value)}
-                            placeholder="Tinggalkan kosong untuk WhatsApp automatik"
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none font-mono"
-                          />
-                        </div>
-                      </div>
-
-                      {/* Active Status Toggle */}
-                      <div className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900/60 border border-white/5">
-                        <div>
-                          <span className="text-xs font-bold text-white block">Status Siaran Langsung</span>
-                          <span className="text-[10px] text-slate-400 font-mono">
-                            {alertIsActive ? 'Pengumuman akan dipaparkan serta-merta' : 'Pengumuman disimpan sebagai draf'}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setAlertIsActive(!alertIsActive)}
-                          className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                            alertIsActive
-                              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
-                              : 'bg-slate-800 text-slate-400 border border-white/10'
-                          }`}
-                        >
-                          {alertIsActive ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                          <span>{alertIsActive ? 'AKTIF' : 'NYAHAKTIF'}</span>
-                        </button>
-                      </div>
-
-                      <AdminMovingButton
-                        type="submit"
-                        label={editingAlertId ? 'Kemaskini & Terbitkan Pengumuman' : 'Simpan & Siarkan Pengumuman'}
-                        icon={<Save className="w-4 h-4" />}
-                        variant="gold"
-                        className="w-full py-3"
-                      />
-                    </form>
+                    {editingAlertId && (
+                      <button type="button" onClick={resetAlertForm} className={btnGhost}>
+                        Batal Edit
+                      </button>
+                    )}
                   </div>
 
-                  {/* LIST OF CURRENT LIVE ALERTS */}
-                  <div className="space-y-3">
-                    <h4 className="text-xs font-mono text-slate-400 uppercase font-bold flex items-center justify-between">
-                      <span>Senarai Pengumuman ({localEventAlerts.length})</span>
+                  <div>
+                    <label className={lbl}>Tajuk Acara / Kelas *</label>
+                    <input
+                      type="text"
+                      required
+                      value={alertEventName}
+                      onChange={(e) => setAlertEventName(e.target.value)}
+                      placeholder="cth: Exclusive Scalping Masterclass 2026"
+                      className={inp}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className={lbl}>Negeri / Wilayah</label>
+                      <select value={alertState} onChange={(e) => setAlertState(e.target.value)} className={inp}>
+                        {MALAYSIAN_STATES.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className={lbl}>Lokasi / Nama Dewan *</label>
+                      <input
+                        type="text"
+                        required
+                        value={alertLocation}
+                        onChange={(e) => setAlertLocation(e.target.value)}
+                        placeholder="cth: Mandarin Oriental Kuala Lumpur"
+                        className={inp}
+                      />
+                    </div>
+                    <div>
+                      <label className={lbl}>Tarikh & Masa *</label>
+                      <input
+                        type="text"
+                        required
+                        value={alertDate}
+                        onChange={(e) => setAlertDate(e.target.value)}
+                        placeholder="cth: 15 Mac 2026, 8:00 PM"
+                        className={inp}
+                      />
+                    </div>
+                    <div>
+                      <label className={lbl}>Kuota / Baki Kerusi</label>
+                      <input
+                        type="text"
+                        value={alertQuota}
+                        onChange={(e) => setAlertQuota(e.target.value)}
+                        placeholder="cth: Baki 12 Kerusi VIP"
+                        className={inp}
+                      />
+                    </div>
+                    <div>
+                      <label className={lbl}>Pautan Poster (URL Gambar)</label>
+                      <input
+                        type="url"
+                        value={alertImageUrl}
+                        onChange={(e) => setAlertImageUrl(e.target.value)}
+                        placeholder="https://i.imgur.com/..."
+                        className={inp}
+                      />
+                    </div>
+                    <div>
+                      <label className={lbl}>Pautan Pendaftaran Khas</label>
+                      <input
+                        type="text"
+                        value={alertRegistrationUrl}
+                        onChange={(e) => setAlertRegistrationUrl(e.target.value)}
+                        placeholder="Kosong = WhatsApp automatik"
+                        className={inp}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-3">
+                    <div className="flex items-center gap-3">
+                      <div>
+                        <span className="block text-xs font-medium text-white">Status Siaran Langsung</span>
+                        <span className="text-[10px] text-slate-500">
+                          {alertIsActive ? 'Dipaparkan serta-merta' : 'Disimpan sebagai draf'}
+                        </span>
+                      </div>
                       <button
                         type="button"
-                        onClick={fetchAlerts}
-                        className="text-[#D4AF37] hover:underline flex items-center gap-1 cursor-pointer"
+                        onClick={() => setAlertIsActive(!alertIsActive)}
+                        aria-pressed={alertIsActive}
+                        className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors ${
+                          alertIsActive
+                            ? 'bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30'
+                            : 'bg-white/[0.06] text-slate-400'
+                        }`}
                       >
-                        <RefreshCw className="w-3 h-3" />
-                        Segerakkan
+                        {alertIsActive ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                        {alertIsActive ? 'AKTIF' : 'NYAHAKTIF'}
                       </button>
+                    </div>
+
+                    <button type="submit" className={btnPrimary}>
+                      <Save className="h-3.5 w-3.5" />
+                      {editingAlertId ? 'Kemaskini & Terbitkan' : 'Simpan & Siarkan'}
+                    </button>
+                  </div>
+                </form>
+
+                {/* Announcement list */}
+                <div>
+                  <div className="mb-2 flex items-center justify-between">
+                    <h4 className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      Senarai Pengumuman ({localEventAlerts.length})
                     </h4>
+                    <button
+                      type="button"
+                      onClick={fetchAlerts}
+                      className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-[#D4AF37] hover:underline"
+                    >
+                      <RefreshCw className="h-3 w-3" />
+                      Segerakkan
+                    </button>
+                  </div>
 
-                    {localEventAlerts.length === 0 ? (
-                      <div className="p-8 rounded-2xl bg-slate-950/60 border border-white/5 text-center text-xs text-slate-500 font-mono">
-                        Tiada pengumuman aktif dalam pangkalan data. Gunakan borang di atas untuk mencipta pengumuman baharu.
-                      </div>
-                    ) : (
-                      <div className="space-y-3">
-                        {localEventAlerts.map((item) => (
-                          <div
-                            key={item.id}
-                            className="p-4 rounded-2xl bg-slate-950/80 border border-white/10 hover:border-[#D4AF37]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors"
-                          >
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2">
-                                <span className="font-bold text-sm text-white">{item.eventName || item.title}</span>
-                                <span
-                                  className={`text-[9px] font-mono px-2 py-0.5 rounded-full font-bold ${
-                                    item.isActive
-                                      ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                                      : 'bg-slate-800 text-slate-400'
-                                  }`}
-                                >
-                                  {item.isActive ? 'SIARAN AKTIF' : 'DRAF'}
-                                </span>
-                              </div>
-                              <div className="text-xs text-slate-400 font-mono flex items-center gap-3">
-                                <span>{item.location} ({item.state})</span>
-                                <span>•</span>
-                                <span>{item.date}</span>
-                                {item.quota && (
-                                  <>
-                                    <span>•</span>
-                                    <span className="text-amber-400 font-bold">{item.quota}</span>
-                                  </>
-                                )}
-                              </div>
+                  {localEventAlerts.length === 0 ? (
+                    <div className="surface p-5 text-center text-xs text-slate-500">
+                      Tiada pengumuman aktif dalam pangkalan data. Gunakan borang di atas untuk mencipta pengumuman baharu.
+                    </div>
+                  ) : (
+                    <ul className="surface divide-y divide-white/[0.08]">
+                      {localEventAlerts.map((item) => (
+                        <li
+                          key={item.id}
+                          className="flex flex-col justify-between gap-2 p-3 sm:flex-row sm:items-center"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span className="truncate text-xs font-semibold text-white">
+                                {item.eventName || item.title}
+                              </span>
+                              <span
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-bold ${
+                                  item.isActive
+                                    ? 'bg-emerald-500/15 text-emerald-400'
+                                    : 'bg-white/[0.06] text-slate-400'
+                                }`}
+                              >
+                                {item.isActive ? 'SIARAN AKTIF' : 'DRAF'}
+                              </span>
                             </div>
-
-                            <div className="flex items-center space-x-2 shrink-0">
-                              <button
-                                type="button"
-                                onClick={() => handleToggleAlertStatus(item.id)}
-                                className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/10 text-xs font-mono flex items-center gap-1 cursor-pointer"
-                                title="Tukar status paparan"
-                              >
-                                {item.isActive ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={() => handleEditAlert(item)}
-                                className="px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-mono flex items-center gap-1 cursor-pointer"
-                                title="Sunting maklumat"
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                                <span>Edit</span>
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteAlert(item.id)}
-                                className="px-2.5 py-1.5 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/40 text-xs font-mono flex items-center gap-1 cursor-pointer"
-                                title="Padam pengumuman"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                                <span>Padam</span>
-                              </button>
-                            </div>
+                            <p className="mt-0.5 truncate text-[11px] text-slate-500">
+                              {item.location} ({item.state}) • {item.date}
+                              {item.quota ? ` • ${item.quota}` : ''}
+                            </p>
                           </div>
-                        ))}
-                      </div>
-                    )}
+                          <div className="flex shrink-0 items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleAlertStatus(item.id)}
+                              className={`${btnGhost} !px-2`}
+                              title="Tukar status paparan"
+                            >
+                              {item.isActive ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleEditAlert(item)}
+                              className={`${btnGhost} !text-amber-300`}
+                              title="Sunting maklumat"
+                            >
+                              <Edit3 className="h-3.5 w-3.5" />
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteAlert(item.id)}
+                              className={`${btnGhost} !text-rose-300`}
+                              title="Padam pengumuman"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                              Padam
+                            </button>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+
+              {/* Live preview */}
+              <div className="space-y-3 lg:sticky lg:top-0 lg:col-span-5">
+                <div className="flex items-center justify-between">
+                  <span className={sectionTitle}>
+                    <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    Live Preview
+                  </span>
+                  <div className="inline-flex rounded-lg bg-white/[0.05] p-0.5">
+                    {(
+                      [
+                        ['desktop', Monitor, 'Desktop'],
+                        ['mobile', Smartphone, 'Mobile'],
+                      ] as const
+                    ).map(([key, Icon, text]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setPreviewDevice(key)}
+                        className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2.5 text-[11px] font-medium ${
+                          previewDevice === key ? 'bg-amber-400 text-slate-950' : 'text-slate-400'
+                        }`}
+                      >
+                        <Icon className="h-3 w-3" />
+                        {text}
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                {/* RIGHT: LIVE PREVIEW OF FLOATING POPUP */}
-                <div className="lg:col-span-5 space-y-4 sticky top-0">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-                      <span className="text-xs font-mono uppercase font-bold text-slate-200">
-                        Live Preview (Paparan Sebenar)
-                      </span>
-                    </div>
-
-                    <div className="flex items-center bg-slate-900 p-1 rounded-xl border border-white/10">
-                      <button
-                        type="button"
-                        onClick={() => setPreviewDevice('desktop')}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1 cursor-pointer ${
-                          previewDevice === 'desktop' ? 'bg-[#D4AF37] text-slate-950 font-bold' : 'text-slate-400'
-                        }`}
-                      >
-                        <Monitor className="w-3 h-3" />
-                        <span>Desktop</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPreviewDevice('mobile')}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1 cursor-pointer ${
-                          previewDevice === 'mobile' ? 'bg-[#D4AF37] text-slate-950 font-bold' : 'text-slate-400'
-                        }`}
-                      >
-                        <Smartphone className="w-3 h-3" />
-                        <span>Mobile</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Real-time Rendered Live Card */}
-                  <div className="p-6 rounded-3xl bg-slate-950/90 border border-amber-500/30 flex flex-col items-center justify-center min-h-[380px] shadow-2xl relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-b from-amber-500/5 via-transparent to-transparent pointer-events-none" />
-
-                    <div className={`w-full ${previewDevice === 'mobile' ? 'max-w-[320px]' : 'max-w-[360px]'} transition-all`}>
-                      <div className="w-full rounded-2xl p-[1px] bg-amber-500/40 shadow-[0_0_30px_rgba(245,158,11,0.25)] overflow-hidden">
-                        <div className="relative rounded-[15px] bg-[#0A0F1D]/95 backdrop-blur-md p-4 text-white overflow-hidden border border-amber-500/30 space-y-3">
-                          <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent shadow-[0_0_10px_#D4AF37]" />
-
-                          {/* Header */}
-                          <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                            <div className="flex items-center space-x-2">
-                              <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500 shadow-[0_0_6px_#f43f5e]"></span>
-                              </span>
-                              <div className="flex items-center space-x-1 font-mono text-[11px] font-bold text-amber-400 uppercase tracking-wider">
-                                <Radio className="w-3 h-3 text-amber-400" />
-                                <span>LIVE EVENT COMING</span>
-                              </div>
-                            </div>
-                            <span className="text-[10px] font-mono text-slate-500">Pratonton</span>
-                          </div>
-
-                          {/* Poster if present */}
-                          {alertImageUrl && (
-                            <img
-                              src={alertImageUrl}
-                              alt={alertEventName}
-                              className="rounded-xl border border-amber-500/20 object-cover max-h-36 w-full"
-                            />
-                          )}
-
-                          {/* Body */}
-                          <div className="space-y-1.5">
-                            <h4 className="font-extrabold text-sm text-white leading-snug tracking-tight">
-                              {alertEventName || 'Nama Acara / Kelas'}
-                            </h4>
-                            <div className="text-xs text-slate-300 flex items-center gap-1.5">
-                              <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                              <span className="truncate">{alertLocation || 'Lokasi Acara'} • {alertState}</span>
-                            </div>
-                            <div className="text-xs text-slate-400 font-mono flex items-center gap-1.5">
-                              <Calendar className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                              <span>{alertDate || 'Tarikh Acara'}</span>
-                            </div>
-
-                            {alertQuota && (
-                              <div className="mt-2 text-xs font-bold text-amber-300 bg-amber-500/15 px-2.5 py-0.5 rounded-full border border-amber-500/30 inline-flex items-center gap-1 font-mono shadow-[0_0_8px_rgba(245,158,11,0.2)]">
-                                <Zap className="w-3 h-3 text-amber-400" />
-                                <span>{alertQuota}</span>
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Action CTA */}
-                          <div className="pt-2">
-                            <div className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-[#D4AF37] text-slate-950 font-mono font-black text-xs uppercase flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(212,175,55,0.3)]">
-                              <MessageCircle className="w-4 h-4 text-slate-950" />
-                              <span>DAFTAR KERUSI VIP SEKARANG</span>
-                            </div>
-                          </div>
+                <div className="surface flex min-h-[300px] flex-col items-center justify-center p-4">
+                  <div className={`w-full ${previewDevice === 'mobile' ? 'max-w-[300px]' : 'max-w-[360px]'} transition-all`}>
+                    <div className="space-y-3 rounded-xl bg-[#0A0F1D] p-4 text-white ring-1 ring-amber-400/30">
+                      <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
+                        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                          <span className="h-2 w-2 rounded-full bg-rose-500" />
+                          <Radio className="h-3 w-3" />
+                          LIVE EVENT COMING
                         </div>
+                        <span className="text-[10px] text-slate-500">Pratonton</span>
+                      </div>
+
+                      {alertImageUrl && (
+                        <img
+                          src={alertImageUrl}
+                          alt={alertEventName}
+                          className="max-h-32 w-full rounded-lg object-cover"
+                        />
+                      )}
+
+                      <div className="space-y-1.5">
+                        <h4 className="text-sm font-bold leading-snug text-white">
+                          {alertEventName || 'Nama Acara / Kelas'}
+                        </h4>
+                        <div className="flex items-center gap-1.5 text-xs text-slate-300">
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+                          <span className="truncate">
+                            {alertLocation || 'Lokasi Acara'} • {alertState}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                          <Calendar className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+                          <span>{alertDate || 'Tarikh Acara'}</span>
+                        </div>
+                        {alertQuota && (
+                          <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                            <Zap className="h-3 w-3" />
+                            {alertQuota}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-400 px-3 py-2 text-xs font-bold uppercase text-slate-950">
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        DAFTAR KERUSI VIP SEKARANG
                       </div>
                     </div>
-
-                    <p className="text-[11px] font-mono text-slate-500 mt-4 text-center">
-                      * Kad ini akan diapungkan di sudut bawah kanan skrin pengunjung semasa aktif.
-                    </p>
                   </div>
+                  <p className="mt-3 text-center text-[10px] text-slate-500">
+                    * Kad ini diapungkan di sudut bawah kanan skrin pengunjung semasa aktif.
+                  </p>
                 </div>
               </div>
             </div>
           )}
 
-          {/* ======================================================= */}
-          {/* TAB 2: ROADTOUR 2.0 (ACTIVE SEASON MANAGEMENT)           */}
-          {/* ======================================================= */}
+          {/* ===================== TAB 2 ===================== */}
           {activeTab === 'roadtour-v2' && (
-            <div className="space-y-8 animate-in fade-in duration-200">
-              
-              {/* STATE MATRIX: 14 States Grid */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-mono uppercase font-bold text-white flex items-center gap-2">
-                    <Camera className="w-4 h-4 text-[#D4AF37]" />
-                    <span>Pilih Negeri Roadtour 2.0 (14 Negeri Malaysia)</span>
+            <div className="space-y-4">
+              <div>
+                <div className="mb-2 flex items-center justify-between">
+                  <h3 className={sectionTitle}>
+                    <Camera className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    Pilih Negeri Roadtour 2.0
                   </h3>
-                  <span className="text-xs font-mono text-[#D4AF37]">
-                    Negeri Dipilih: <strong className="text-white">{currentV2State?.name}</strong>
+                  <span className="text-[11px] text-slate-500">
+                    Dipilih: <strong className="text-white">{currentV2State?.name}</strong>
                   </span>
                 </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
-                  {v2States.map((st) => {
-                    const isSelected = currentV2State?.id.toLowerCase() === st.id.toLowerCase();
-                    const photoCount = st.gallery?.length || 0;
-
-                    return (
-                      <button
-                        key={st.id}
-                        type="button"
-                        onClick={() => setSelectedV2StateId(st.id)}
-                        className={`p-3 rounded-2xl text-left transition-all relative overflow-hidden border cursor-pointer ${
-                          isSelected
-                            ? 'bg-amber-500/15 border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.25)] scale-[1.02]'
-                            : 'bg-slate-950/70 border-white/10 hover:border-white/30'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-1.5">
-                          <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
-                            isSelected ? 'bg-[#D4AF37] text-slate-950' : 'bg-slate-900 text-slate-300'
-                          }`}>
-                            {st.code}
-                          </span>
-                          <span className={`h-2 w-2 rounded-full ${
-                            st.status === 'completed'
-                              ? 'bg-emerald-400'
-                              : st.status === 'upcoming'
-                              ? 'bg-[#D4AF37]'
-                              : 'bg-slate-600'
-                          }`} />
-                        </div>
-                        <div className="font-bold text-xs text-white truncate">{st.name}</div>
-                        <div className="text-[10px] font-mono text-slate-400 mt-1">
-                          {photoCount} Foto
-                        </div>
-
-                        {isSelected && (
-                          <div className="absolute top-0 left-0 right-0 h-0.5 bg-[#D4AF37]" />
-                        )}
-                      </button>
-                    );
-                  })}
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-7">
+                  {v2States.map((st) =>
+                    statePill(
+                      st,
+                      currentV2State?.id.toLowerCase() === st.id.toLowerCase(),
+                      () => setSelectedV2StateId(st.id),
+                      'gold'
+                    )
+                  )}
                 </div>
               </div>
 
-              {/* TWO COLUMN WORKSPACE: EDIT CONTROLS & LIVE PREVIEW */}
               {currentV2State && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  
-                  {/* LEFT: FORM CONTROLS & GALLERY MANAGER */}
-                  <div className="lg:col-span-7 space-y-6">
-
-                    {/* STATE METADATA FORM */}
-                    <form onSubmit={handleSaveStateInfoV2} className="p-6 rounded-3xl bg-slate-950/80 border border-white/10 space-y-4">
-                      <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                        <div className="flex items-center space-x-2">
-                          <Edit3 className="w-4 h-4 text-[#D4AF37]" />
-                          <h4 className="text-sm font-bold text-white font-mono uppercase">
-                            Maklumat Acara Roadtour 2.0 ({currentV2State.name})
-                          </h4>
-                        </div>
-                        <span className="text-xs font-mono font-bold text-[#D4AF37] uppercase">
-                          SIRI 2.0
-                        </span>
+                <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+                  <div className="space-y-4 lg:col-span-7">
+                    <form onSubmit={handleSaveStateInfoV2} className="surface space-y-3 p-4 sm:p-5">
+                      <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                        <h4 className={sectionTitle}>
+                          <Edit3 className="h-3.5 w-3.5 text-[#D4AF37]" />
+                          Maklumat Acara ({currentV2State.name})
+                        </h4>
+                        <span className="text-[10px] font-bold text-[#D4AF37]">SIRI 2.0</span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Nama Dewan / Hotel Venue * :
-                          </label>
+                          <label className={lbl}>Nama Dewan / Hotel Venue *</label>
                           <input
                             type="text"
                             required
                             value={editHotelV2}
                             onChange={(e) => setEditHotelV2(e.target.value)}
                             placeholder="cth: Grand Ballroom, Sunway Resort"
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none font-mono"
+                            className={inp}
                           />
                         </div>
-
                         <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Tarikh Acara:
-                          </label>
+                          <label className={lbl}>Tarikh Acara</label>
                           <input
                             type="text"
                             value={editDateV2}
                             onChange={(e) => setEditDateV2(e.target.value)}
-                            placeholder="cth: 22 - 23 Februari 2026 / Akan Diumumkan"
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none font-mono"
+                            placeholder="cth: 22 - 23 Februari 2026"
+                            className={inp}
                           />
                         </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Sasaran / Jumlah Peserta:
-                          </label>
+                          <label className={lbl}>Sasaran / Jumlah Peserta</label>
                           <input
                             type="text"
                             value={editAttendeesV2}
                             onChange={(e) => setEditAttendeesV2(e.target.value)}
                             placeholder="cth: Sasaran 400 Peserta"
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none font-mono"
+                            className={inp}
                           />
                         </div>
-
                         <div>
-                          <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                            Status Acara:
-                          </label>
+                          <label className={lbl}>Status Acara</label>
                           <select
                             value={editStatusV2}
                             onChange={(e) => setEditStatusV2(e.target.value as any)}
-                            className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3 py-2.5 text-xs text-white font-mono focus:outline-none"
+                            className={inp}
                           >
                             <option value="coming_soon">Coming Soon / Akan Datang</option>
                             <option value="upcoming">Registration Open / Pendaftaran Dibuka</option>
@@ -1437,179 +1220,134 @@ export const AdminCMSModal: React.FC<AdminCMSModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                          Sinopsis / Sorotan Acara:
-                        </label>
+                        <label className={lbl}>Sinopsis / Sorotan Acara</label>
                         <textarea
                           rows={2}
                           value={editHighlightV2}
                           onChange={(e) => setEditHighlightV2(e.target.value)}
-                          placeholder="cth: Pelancaran modul kuantitatif & sesi bimbingan bersama Master IB..."
-                          className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none font-mono resize-none"
+                          placeholder="cth: Pelancaran modul kuantitatif & sesi bimbingan..."
+                          className={area}
                         />
                       </div>
 
-                      <AdminMovingButton
-                        type="submit"
-                        label={`Simpan Maklumat Acara ${currentV2State.name}`}
-                        icon={<Save className="w-4 h-4" />}
-                        variant="gold"
-                        className="w-full py-2.5"
-                      />
+                      <div className="flex justify-end">
+                        <button type="submit" className={btnPrimary}>
+                          <Save className="h-3.5 w-3.5" />
+                          Simpan Maklumat {currentV2State.name}
+                        </button>
+                      </div>
                     </form>
 
-                    {/* GALLERY MANAGER: ADD & INSTANT DELETE */}
-                    <div className="p-6 rounded-3xl bg-slate-950/80 border border-white/10 space-y-5">
-                      <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                        <div className="flex items-center space-x-2">
-                          <ImageIcon className="w-4 h-4 text-[#D4AF37]" />
-                          <h4 className="text-sm font-bold text-white font-mono uppercase">
-                            Pengurus Foto Galeri ({currentV2State.gallery?.length || 0} Foto)
-                          </h4>
-                        </div>
-                        <span className="text-[10px] font-mono text-slate-400">
+                    {/* Gallery manager */}
+                    <div className="surface space-y-3 p-4 sm:p-5">
+                      <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                        <h4 className={sectionTitle}>
+                          <ImageIcon className="h-3.5 w-3.5 text-[#D4AF37]" />
+                          Pengurus Foto Galeri ({currentV2State.gallery?.length || 0})
+                        </h4>
+                        <span className="hidden text-[10px] text-slate-500 sm:inline">
                           Klik tong sampah untuk padam serta-merta
                         </span>
                       </div>
 
-                      {/* Add Image Form */}
-                      <form onSubmit={handleAddStateImageV2} className="space-y-3 bg-slate-900/50 p-4 rounded-2xl border border-white/5">
-                        <h5 className="text-xs font-mono text-amber-300 font-bold uppercase flex items-center gap-1.5">
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>Muat Naik Foto Baharu ke Album {currentV2State.name}</span>
-                        </h5>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <div>
-                            <label className="block text-[11px] font-mono text-slate-400 mb-1">
-                              URL Pautan Foto HD * :
-                            </label>
-                            <input
-                              type="url"
-                              required
-                              value={newImageV2Url}
-                              onChange={(e) => setNewImageV2Url(e.target.value)}
-                              placeholder="https://i.imgur.com/... atau URL foto"
-                              className="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37] font-mono"
-                            />
-                          </div>
-
-                          <div>
-                            <label className="block text-[11px] font-mono text-slate-400 mb-1">
-                              Kapsyen / Keterangan:
-                            </label>
-                            <input
-                              type="text"
-                              value={newImageV2Caption}
-                              onChange={(e) => setNewImageV2Caption(e.target.value)}
-                              placeholder="cth: Sesi meja bulat bersama trader elit"
-                              className="w-full bg-slate-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37] font-mono"
-                            />
-                          </div>
+                      <form
+                        onSubmit={handleAddStateImageV2}
+                        className="grid grid-cols-1 items-end gap-2 sm:grid-cols-[1fr_1fr_auto]"
+                      >
+                        <div>
+                          <label className={lbl}>URL Pautan Foto HD *</label>
+                          <input
+                            type="url"
+                            required
+                            value={newImageV2Url}
+                            onChange={(e) => setNewImageV2Url(e.target.value)}
+                            placeholder="https://i.imgur.com/..."
+                            className={inp}
+                          />
                         </div>
-
-                        <AdminMovingButton
-                          type="submit"
-                          label="Tambah Gambar ke Album Awam"
-                          icon={<Plus className="w-4 h-4" />}
-                          variant="emerald"
-                          className="w-full py-2"
-                        />
+                        <div>
+                          <label className={lbl}>Kapsyen / Keterangan</label>
+                          <input
+                            type="text"
+                            value={newImageV2Caption}
+                            onChange={(e) => setNewImageV2Caption(e.target.value)}
+                            placeholder="cth: Sesi meja bulat"
+                            className={inp}
+                          />
+                        </div>
+                        <button type="submit" className={btnPrimary}>
+                          <Plus className="h-3.5 w-3.5" />
+                          Tambah
+                        </button>
                       </form>
 
-                      {/* CURRENT GALLERY LIST WITH PROMINENT INSTANT DELETE */}
-                      <div>
-                        {currentV2State.gallery && currentV2State.gallery.length > 0 ? (
-                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                            {currentV2State.gallery.map((img, idx) => (
-                              <div
-                                key={`${img.url}-${idx}`}
-                                className="group relative rounded-2xl overflow-hidden bg-slate-900 border border-white/15 p-2 space-y-2 shadow-lg hover:border-[#D4AF37] transition-all"
+                      {currentV2State.gallery && currentV2State.gallery.length > 0 ? (
+                        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                          {currentV2State.gallery.map((img, idx) => (
+                            <div key={`${img.url}-${idx}`} className="group relative overflow-hidden rounded-lg bg-white/[0.04]">
+                              <img
+                                src={img.url}
+                                alt={img.caption || `Foto ${currentV2State.name}`}
+                                className="h-20 w-full object-cover"
+                                loading="lazy"
+                                onError={(e) => {
+                                  (e.currentTarget as HTMLImageElement).src = 'https://i.imgur.com/aCQ6hLX.jpg';
+                                }}
+                              />
+                              <button
+                                type="button"
+                                id={`admin-delete-v2-img-${currentV2State.id}-${idx}`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  e.preventDefault();
+                                  handleDeleteStateImageV2(idx);
+                                }}
+                                className="absolute right-1 top-1 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded-md bg-rose-600/90 text-white transition-colors hover:bg-rose-500"
+                                title="Padam Gambar Ini Serta-Merta"
+                                aria-label="Padam Gambar Ini"
                               >
-                                <div className="relative h-28 w-full overflow-hidden rounded-xl bg-slate-950">
-                                  <img
-                                    src={img.url}
-                                    alt={img.caption || `Foto ${currentV2State.name}`}
-                                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                    onError={(e) => {
-                                      (e.currentTarget as HTMLImageElement).src =
-                                        'https://i.imgur.com/aCQ6hLX.jpg';
-                                    }}
-                                  />
-
-                                  {/* PROMINENT ALWAYS-VISIBLE DELETE TRASH BUTTON */}
-                                  <button
-                                    type="button"
-                                    id={`admin-delete-v2-img-${currentV2State.id}-${idx}`}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      e.preventDefault();
-                                      handleDeleteStateImageV2(idx);
-                                    }}
-                                    className="absolute top-2 right-2 z-30 p-2 rounded-xl bg-rose-950/95 hover:bg-rose-900 text-rose-300 hover:text-white border border-rose-500/60 shadow-[0_4px_12px_rgba(244,63,94,0.4)] transition-all active:scale-90 cursor-pointer flex items-center justify-center"
-                                    title="Padam Gambar Ini Serta-Merta"
-                                    aria-label="Padam Gambar Ini"
-                                  >
-                                    <Trash2 className="w-4 h-4 text-rose-300 hover:text-white" />
-                                  </button>
-                                </div>
-
-                                <p className="text-[11px] text-slate-300 line-clamp-1 font-mono px-1">
-                                  {img.caption || 'Tanpa Kapsyen'}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          /* SLEEK PLACEHOLDER UI WHEN NO IMAGES EXIST */
-                          <div className="p-8 rounded-3xl bg-slate-900/40 border border-white/10 border-dashed text-center flex flex-col items-center justify-center space-y-3">
-                            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-[#D4AF37]">
-                              <Camera className="w-6 h-6 text-[#D4AF37]" />
-                            </div>
-                            <div>
-                              <h5 className="font-bold text-sm text-white font-mono">
-                                No Gallery Photos Uploaded Yet
-                              </h5>
-                              <p className="text-xs text-slate-400 font-mono mt-0.5">
-                                Coverage and photos will appear after event
+                                <Trash2 className="h-3 w-3" />
+                              </button>
+                              <p className="truncate px-1.5 py-1 text-[10px] text-slate-400">
+                                {img.caption || 'Tanpa Kapsyen'}
                               </p>
                             </div>
-                            <span className="text-[10px] font-mono text-amber-400/80 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20">
-                              Album {currentV2State.name} bersedia menerima pautan foto
-                            </span>
-                          </div>
-                        )}
-                      </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="rounded-lg border border-dashed border-white/10 p-5 text-center text-xs text-slate-500">
+                          Belum ada foto — album {currentV2State.name} bersedia menerima pautan foto.
+                        </div>
+                      )}
                     </div>
                   </div>
 
-                  {/* RIGHT: LIVE PREVIEW OF ROADTOUR 2.0 PUBLIC CARD */}
-                  <div className="lg:col-span-5 space-y-4 sticky top-0">
+                  {/* Public preview */}
+                  <div className="space-y-3 lg:sticky lg:top-0 lg:col-span-5">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2">
-                        <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-                        <span className="text-xs font-mono uppercase font-bold text-slate-200">
-                          Pratonton Awam Roadtour 2.0
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                      <span className={sectionTitle}>
+                        <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+                        Pratonton Awam
+                      </span>
+                      <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
                         {currentV2State.code} • Siri 2.0
                       </span>
                     </div>
 
-                    {/* Rendered State Live Card */}
-                    <div className="p-6 rounded-3xl bg-slate-950/90 border border-white/10 shadow-2xl space-y-5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#D4AF37]/15 text-amber-400 border border-[#D4AF37]/30">
-                          JELAJAH ROADTOUR 2.0 {currentV2State.name.toUpperCase()}
+                    <div className="surface space-y-4 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="rounded-full bg-[#D4AF37]/15 px-2.5 py-1 text-[10px] font-bold text-amber-400">
+                          JELAJAH 2.0 {currentV2State.name.toUpperCase()}
                         </span>
-                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                          editStatusV2 === 'completed'
-                            ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-500/30'
-                            : editStatusV2 === 'upcoming'
-                            ? 'bg-blue-950/80 text-sky-400 border border-sky-500/30'
-                            : 'bg-slate-800 text-slate-400 border border-white/10'
-                        }`}>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                            editStatusV2 === 'completed'
+                              ? 'bg-emerald-500/15 text-emerald-400'
+                              : editStatusV2 === 'upcoming'
+                              ? 'bg-sky-500/15 text-sky-400'
+                              : 'bg-white/[0.06] text-slate-400'
+                          }`}
+                        >
                           {editStatusV2 === 'completed'
                             ? '✓ SELESAI'
                             : editStatusV2 === 'upcoming'
@@ -1619,50 +1357,46 @@ export const AdminCMSModal: React.FC<AdminCMSModalProps> = ({
                       </div>
 
                       <div>
-                        <h4 className="text-xl font-black text-white">{editHotelV2 || currentV2State.hotel}</h4>
-                        <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                        <h4 className="text-base font-bold text-white">{editHotelV2 || currentV2State.hotel}</h4>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-400">
                           {editHighlightV2 || currentV2State.highlight}
                         </p>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-                        <div className="p-3 rounded-xl bg-slate-900 border border-white/5">
-                          <span className="text-[10px] text-slate-400 block uppercase">Tarikh</span>
-                          <span className="text-white font-bold">{editDateV2 || currentV2State.date}</span>
+                      <div className="grid grid-cols-2 gap-2 text-xs">
+                        <div className="rounded-lg bg-white/[0.04] p-2.5">
+                          <span className="block text-[10px] uppercase text-slate-500">Tarikh</span>
+                          <span className="font-semibold text-white">{editDateV2 || currentV2State.date}</span>
                         </div>
-                        <div className="p-3 rounded-xl bg-slate-900 border border-white/5">
-                          <span className="text-[10px] text-slate-400 block uppercase">Kehadiran</span>
-                          <span className="text-white font-bold">{editAttendeesV2 || currentV2State.attendees}</span>
+                        <div className="rounded-lg bg-white/[0.04] p-2.5">
+                          <span className="block text-[10px] uppercase text-slate-500">Kehadiran</span>
+                          <span className="font-semibold text-white">
+                            {editAttendeesV2 || currentV2State.attendees}
+                          </span>
                         </div>
                       </div>
 
-                      {/* Photo Thumbnail Previews */}
-                      <div className="pt-2 border-t border-white/10">
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-[11px] font-mono text-slate-400">
-                            Foto Album ({currentV2State.gallery?.length || 0})
-                          </span>
-                        </div>
-
+                      <div className="border-t border-white/[0.08] pt-3">
+                        <span className="mb-2 block text-[11px] text-slate-500">
+                          Foto Album ({currentV2State.gallery?.length || 0})
+                        </span>
                         {currentV2State.gallery && currentV2State.gallery.length > 0 ? (
-                          <div className="grid grid-cols-3 gap-2">
+                          <div className="grid grid-cols-3 gap-1.5">
                             {currentV2State.gallery.slice(0, 3).map((g, i) => (
-                              <div key={i} className="h-20 rounded-xl overflow-hidden bg-slate-900 border border-white/10">
-                                <img
-                                  src={g.url}
-                                  alt={g.caption}
-                                  className="w-full h-full object-cover"
-                                  onError={(e) => {
-                                    (e.currentTarget as HTMLImageElement).src = 'https://i.imgur.com/aCQ6hLX.jpg';
-                                  }}
-                                />
-                              </div>
+                              <img
+                                key={i}
+                                src={g.url}
+                                alt={g.caption}
+                                loading="lazy"
+                                className="h-16 w-full rounded-md object-cover"
+                                onError={(e) => {
+                                  (e.currentTarget as HTMLImageElement).src = 'https://i.imgur.com/aCQ6hLX.jpg';
+                                }}
+                              />
                             ))}
                           </div>
                         ) : (
-                          <div className="p-4 rounded-xl bg-slate-900/40 text-center text-[10px] font-mono text-slate-500">
-                            Tiada foto dimuat naik lagi.
-                          </div>
+                          <p className="text-center text-[10px] text-slate-500">Tiada foto dimuat naik lagi.</p>
                         )}
                       </div>
                     </div>
@@ -1672,121 +1406,79 @@ export const AdminCMSModal: React.FC<AdminCMSModalProps> = ({
             </div>
           )}
 
-          {/* ======================================================= */}
-          {/* TAB 3: ROADTOUR 1.0 (ARCHIVED & LOCKED)                  */}
-          {/* ======================================================= */}
+          {/* ===================== TAB 3 ===================== */}
           {activeTab === 'roadtour-v1' && (
-            <div className="space-y-6 animate-in fade-in duration-200">
-              
-              {/* LOCKED BANNER NOTICE */}
-              <div className="p-5 rounded-3xl bg-slate-950/90 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex items-center space-x-3.5">
-                  <div className="p-3 rounded-2xl bg-slate-800 text-slate-300 border border-white/10">
-                    <Lock className="w-5 h-5 text-slate-300" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-sm sm:text-base font-bold text-white font-mono uppercase">
-                        Arkib Sejarah Roadtour Siri 1.0
-                      </h3>
-                      <span className="px-2.5 py-0.5 rounded-full bg-slate-800 border border-white/10 text-slate-300 font-mono text-[10px] font-bold">
-                        [LOCKED ARCHIVE - READ ONLY]
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-400 font-mono mt-0.5">
-                      Koleksi acara bersejarah Siri 1.0 diasingkan sepenuhnya bagi menjamin integriti rekod dan mengelakkan pertindihan data dengan Siri 2.0.
-                    </p>
-                  </div>
-                </div>
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-white/[0.04] px-3.5 py-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
+                  <Lock className="h-3.5 w-3.5 text-slate-400" />
+                  Read-Only Archive
+                </span>
+                <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-slate-300">
+                  SIRI 1.0 • LOCKED
+                </span>
+                <span className="text-[11px] text-slate-500">
+                  Rekod bersejarah diasingkan bagi menjamin integriti data dan mengelakkan pertindihan dengan Siri 2.0.
+                </span>
               </div>
 
-              {/* 14 STATES MATRIX FOR ARCHIVE */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
-                {v1States.map((st) => {
-                  const isSelected = currentV1State?.id.toLowerCase() === st.id.toLowerCase();
-                  return (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => setSelectedV1StateId(st.id)}
-                      className={`p-3 rounded-2xl text-left transition-all relative overflow-hidden border cursor-pointer ${
-                        isSelected
-                          ? 'bg-slate-800 border-white/30 shadow-md scale-[1.02]'
-                          : 'bg-slate-950/70 border-white/5 hover:border-white/20'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-900 text-slate-300">
-                          {st.code}
-                        </span>
-                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                      </div>
-                      <div className="font-bold text-xs text-white truncate">{st.name}</div>
-                      <div className="text-[10px] font-mono text-slate-400 mt-1">
-                        {st.gallery?.length || 0} Foto
-                      </div>
-                    </button>
-                  );
-                })}
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-7">
+                {v1States.map((st) =>
+                  statePill(
+                    st,
+                    currentV1State?.id.toLowerCase() === st.id.toLowerCase(),
+                    () => setSelectedV1StateId(st.id),
+                    'slate'
+                  )
+                )}
               </div>
 
-              {/* SELECTED ARCHIVE STATE DISPLAY (READ ONLY) */}
               {currentV1State && (
-                <div className="p-6 rounded-3xl bg-slate-950/80 border border-white/10 space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-xl font-black text-white">{currentV1State.hotel}</h4>
-                        <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-500/30">
+                <div className="surface space-y-4 p-4 sm:p-5">
+                  <div className="flex flex-col justify-between gap-2 border-b border-white/[0.08] pb-3 sm:flex-row sm:items-center">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h4 className="text-base font-bold text-white">{currentV1State.hotel}</h4>
+                        <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
                           SELESAI SIRI 1.0
                         </span>
                       </div>
-                      <p className="text-xs text-slate-400 font-mono mt-1">
-                        Negeri: {currentV1State.name} ({currentV1State.zone}) • Tarikh: {currentV1State.date} • Kehadiran: {currentV1State.attendees}
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        {currentV1State.name} ({currentV1State.zone}) • {currentV1State.date} • Kehadiran:{' '}
+                        {currentV1State.attendees}
                       </p>
                     </div>
-
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
-                        <Lock className="w-3.5 h-3.5" />
-                        Rekod Arkib Terkunci
-                      </span>
-                    </div>
+                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                      <Lock className="h-3 w-3" />
+                      Rekod Arkib Terkunci
+                    </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
-                    {currentV1State.highlight}
-                  </p>
+                  <p className="text-xs leading-relaxed text-slate-300">{currentV1State.highlight}</p>
 
-                  {/* Historical Photos */}
                   <div>
-                    <h5 className="text-xs font-mono text-slate-400 uppercase font-bold mb-3">
-                      Album Rasmi Arkib Siri 1.0 ({currentV1State.gallery?.length || 0} Foto):
+                    <h5 className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                      Album Arkib ({currentV1State.gallery?.length || 0} Foto)
                     </h5>
-
                     {currentV1State.gallery && currentV1State.gallery.length > 0 ? (
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-5">
                         {currentV1State.gallery.map((img, idx) => (
-                          <div
-                            key={idx}
-                            className="relative rounded-2xl overflow-hidden bg-slate-900 border border-white/10 p-2 space-y-2 shadow-md"
-                          >
+                          <div key={idx} className="overflow-hidden rounded-lg bg-white/[0.04]">
                             <img
                               src={img.url}
                               alt={img.caption}
-                              className="h-32 w-full object-cover rounded-xl"
+                              loading="lazy"
+                              className="h-24 w-full object-cover"
                               onError={(e) => {
                                 (e.currentTarget as HTMLImageElement).src = 'https://i.imgur.com/aCQ6hLX.jpg';
                               }}
                             />
-                            <p className="text-[10px] text-slate-300 line-clamp-2 font-mono">
-                              {img.caption}
-                            </p>
+                            <p className="line-clamp-2 p-1.5 text-[10px] text-slate-400">{img.caption}</p>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <div className="p-8 rounded-2xl bg-slate-900/30 text-center text-xs text-slate-500 font-mono">
+                      <div className="rounded-lg border border-dashed border-white/10 p-5 text-center text-xs text-slate-500">
                         Tiada gambar dalam arkib negeri ini.
                       </div>
                     )}
@@ -1796,167 +1488,120 @@ export const AdminCMSModal: React.FC<AdminCMSModalProps> = ({
             </div>
           )}
 
-          {/* ======================================================= */}
-          {/* TAB 4: GLOBAL SITE CONTENT & SOCIAL MEDIA MATRIX         */}
-          {/* ======================================================= */}
+          {/* ===================== TAB 4 ===================== */}
           {activeTab === 'site-matrix' && (
-            <form onSubmit={handleSaveSiteAndSocial} className="space-y-8 animate-in fade-in duration-200">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                {/* LEFT: WEBSITE COPY & HEADLINES */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div className="p-6 rounded-3xl bg-slate-950/80 border border-white/10 space-y-5">
-                    <div className="flex items-center space-x-2 pb-3 border-b border-white/10">
-                      <Sliders className="w-4 h-4 text-[#D4AF37]" />
-                      <h4 className="text-sm font-bold text-white font-mono uppercase">
-                        Penyunting Teks Utama Laman Web (Website Copy)
-                      </h4>
-                    </div>
+            <form onSubmit={handleSaveSiteAndSocial} className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
+              <div className="surface space-y-3 p-4 sm:p-5">
+                <h4 className={`${sectionTitle} border-b border-white/[0.08] pb-3`}>
+                  <Sliders className="h-3.5 w-3.5 text-[#D4AF37]" />
+                  Penyunting Teks Utama Laman Web
+                </h4>
 
-                    {/* Hero Headline */}
-                    <div>
-                      <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                        Tajuk Utama Hero (Hero Headline) :
-                      </label>
-                      <input
-                        type="text"
-                        value={editSiteCopy.heroHeadline}
-                        onChange={(e) => setEditSiteCopy({ ...editSiteCopy, heroHeadline: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-mono focus:outline-none"
-                      />
-                    </div>
-
-                    {/* Hero Subheadline */}
-                    <div>
-                      <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                        Penerangan Ringkas Hero (Hero Subtitle Copy) :
-                      </label>
-                      <textarea
-                        rows={3}
-                        value={editSiteCopy.heroSubheadline}
-                        onChange={(e) => setEditSiteCopy({ ...editSiteCopy, heroSubheadline: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white font-mono focus:outline-none resize-none"
-                      />
-                    </div>
-
-                    {/* Roadtour Tagline */}
-                    <div>
-                      <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                        Tagline Bahagian Roadtour :
-                      </label>
-                      <input
-                        type="text"
-                        value={editSiteCopy.roadtourTagline}
-                        onChange={(e) => setEditSiteCopy({ ...editSiteCopy, roadtourTagline: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white font-mono focus:outline-none"
-                      />
-                    </div>
-
-                    {/* Algo Tagline */}
-                    <div>
-                      <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                        Tagline Bahagian OWL ALGO :
-                      </label>
-                      <input
-                        type="text"
-                        value={editSiteCopy.algoTagline}
-                        onChange={(e) => setEditSiteCopy({ ...editSiteCopy, algoTagline: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-white font-mono focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <AdminMovingButton
-                    type="submit"
-                    label="Simpan & Selaraskan Semua Kandungan"
-                    icon={<Save className="w-4 h-4" />}
-                    variant="gold"
-                    className="w-full py-3"
+                <div>
+                  <label className={lbl}>Tajuk Utama Hero</label>
+                  <input
+                    type="text"
+                    value={editSiteCopy.heroHeadline}
+                    onChange={(e) => setEditSiteCopy({ ...editSiteCopy, heroHeadline: e.target.value })}
+                    className={inp}
+                  />
+                </div>
+                <div>
+                  <label className={lbl}>Penerangan Ringkas Hero</label>
+                  <textarea
+                    rows={3}
+                    value={editSiteCopy.heroSubheadline}
+                    onChange={(e) => setEditSiteCopy({ ...editSiteCopy, heroSubheadline: e.target.value })}
+                    className={area}
+                  />
+                </div>
+                <div>
+                  <label className={lbl}>Tagline Bahagian Roadtour</label>
+                  <input
+                    type="text"
+                    value={editSiteCopy.roadtourTagline}
+                    onChange={(e) => setEditSiteCopy({ ...editSiteCopy, roadtourTagline: e.target.value })}
+                    className={inp}
+                  />
+                </div>
+                <div>
+                  <label className={lbl}>Tagline Bahagian OWL ALGO</label>
+                  <input
+                    type="text"
+                    value={editSiteCopy.algoTagline}
+                    onChange={(e) => setEditSiteCopy({ ...editSiteCopy, algoTagline: e.target.value })}
+                    className={inp}
                   />
                 </div>
 
-                {/* RIGHT: SOCIAL MEDIA REDIRECT MATRIX */}
-                <div className="lg:col-span-5 space-y-6">
-                  <div className="p-6 rounded-3xl bg-slate-950/80 border border-white/10 space-y-5">
-                    <div className="flex items-center space-x-2 pb-3 border-b border-white/10">
-                      <Share2 className="w-4 h-4 text-cyan-400" />
-                      <h4 className="text-sm font-bold text-white font-mono uppercase">
-                        Matriks Pautan Media Sosial Rasmi
-                      </h4>
-                    </div>
+                <div className="flex justify-end pt-1">
+                  <button type="submit" className={btnPrimary}>
+                    <Save className="h-3.5 w-3.5" />
+                    Simpan & Selaraskan Semua Kandungan
+                  </button>
+                </div>
+              </div>
 
-                    {/* Telegram VIP */}
-                    <div>
-                      <label className="block text-xs font-mono text-slate-300 mb-1 font-bold flex items-center justify-between">
-                        <span>Pautan Saluran Telegram VIP:</span>
-                        <span className="text-[10px] text-cyan-400">@OWLfxPublicChannel</span>
-                      </label>
-                      <input
-                        type="url"
-                        value={editSocialLinks.telegramVip}
-                        onChange={(e) => setEditSocialLinks({ ...editSocialLinks, telegramVip: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/10 focus:border-cyan-400 rounded-xl px-3.5 py-2 text-xs text-white font-mono focus:outline-none"
-                      />
-                    </div>
+              <div className="surface space-y-3 p-4 sm:p-5">
+                <h4 className={`${sectionTitle} border-b border-white/[0.08] pb-3`}>
+                  <Share2 className="h-3.5 w-3.5 text-cyan-400" />
+                  Matriks Pautan Media Sosial Rasmi
+                </h4>
 
-                    {/* WhatsApp Careline */}
-                    <div>
-                      <label className="block text-xs font-mono text-slate-300 mb-1 font-bold flex items-center justify-between">
-                        <span>Pautan WhatsApp Careline:</span>
-                        <span className="text-[10px] text-emerald-400">+60102263677</span>
-                      </label>
-                      <input
-                        type="url"
-                        value={editSocialLinks.whatsAppCareline}
-                        onChange={(e) => setEditSocialLinks({ ...editSocialLinks, whatsAppCareline: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/10 focus:border-emerald-400 rounded-xl px-3.5 py-2 text-xs text-white font-mono focus:outline-none"
-                      />
-                    </div>
-
-                    {/* TikTok */}
-                    <div>
-                      <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                        Pautan TikTok Rasmi:
-                      </label>
-                      <input
-                        type="url"
-                        value={editSocialLinks.tiktok}
-                        onChange={(e) => setEditSocialLinks({ ...editSocialLinks, tiktok: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/10 focus:border-white/30 rounded-xl px-3.5 py-2 text-xs text-white font-mono focus:outline-none"
-                      />
-                    </div>
-
-                    {/* YouTube */}
-                    <div>
-                      <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                        Pautan YouTube Rasmi:
-                      </label>
-                      <input
-                        type="url"
-                        value={editSocialLinks.youtube}
-                        onChange={(e) => setEditSocialLinks({ ...editSocialLinks, youtube: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/10 focus:border-rose-400 rounded-xl px-3.5 py-2 text-xs text-white font-mono focus:outline-none"
-                      />
-                    </div>
-
-                    {/* Instagram */}
-                    <div>
-                      <label className="block text-xs font-mono text-slate-300 mb-1 font-bold">
-                        Pautan Instagram Rasmi:
-                      </label>
-                      <input
-                        type="url"
-                        value={editSocialLinks.instagram}
-                        onChange={(e) => setEditSocialLinks({ ...editSocialLinks, instagram: e.target.value })}
-                        className="w-full bg-slate-900 border border-white/10 focus:border-pink-400 rounded-xl px-3.5 py-2 text-xs text-white font-mono focus:outline-none"
-                      />
-                    </div>
-                  </div>
+                <div>
+                  <label className={`${lbl} flex items-center justify-between`}>
+                    <span>Saluran Telegram VIP</span>
+                    <span className="text-[10px] text-cyan-400">@OWLfxPublicChannel</span>
+                  </label>
+                  <input
+                    type="url"
+                    value={editSocialLinks.telegramVip}
+                    onChange={(e) => setEditSocialLinks({ ...editSocialLinks, telegramVip: e.target.value })}
+                    className={inp}
+                  />
+                </div>
+                <div>
+                  <label className={`${lbl} flex items-center justify-between`}>
+                    <span>WhatsApp Careline</span>
+                    <span className="text-[10px] text-emerald-400">+60102263677</span>
+                  </label>
+                  <input
+                    type="url"
+                    value={editSocialLinks.whatsAppCareline}
+                    onChange={(e) => setEditSocialLinks({ ...editSocialLinks, whatsAppCareline: e.target.value })}
+                    className={inp}
+                  />
+                </div>
+                <div>
+                  <label className={lbl}>TikTok Rasmi</label>
+                  <input
+                    type="url"
+                    value={editSocialLinks.tiktok}
+                    onChange={(e) => setEditSocialLinks({ ...editSocialLinks, tiktok: e.target.value })}
+                    className={inp}
+                  />
+                </div>
+                <div>
+                  <label className={lbl}>YouTube Rasmi</label>
+                  <input
+                    type="url"
+                    value={editSocialLinks.youtube}
+                    onChange={(e) => setEditSocialLinks({ ...editSocialLinks, youtube: e.target.value })}
+                    className={inp}
+                  />
+                </div>
+                <div>
+                  <label className={lbl}>Instagram Rasmi</label>
+                  <input
+                    type="url"
+                    value={editSocialLinks.instagram}
+                    onChange={(e) => setEditSocialLinks({ ...editSocialLinks, instagram: e.target.value })}
+                    className={inp}
+                  />
                 </div>
               </div>
             </form>
           )}
-
         </main>
       </div>
     </div>
